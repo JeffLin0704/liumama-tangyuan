@@ -67,6 +67,23 @@ tr.now td{font-weight:700;color:var(--red)}
 .story b{display:block;font:900 22px "Noto Serif TC",serif}
 .q{font-style:normal;font-size:13px;font-weight:700;background:var(--gold);color:#2a1a00;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:2px;white-space:nowrap}
 .hint{font-size:15px;color:var(--mute);margin:14px 0 0}
+.menu .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 0 14px;scrollbar-width:none;position:sticky;top:58px;z-index:3;background:var(--bg)}
+.chips a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surf)}
+.chips a:hover{border-color:var(--red);color:var(--red)}
+.mgrid{columns:3 300px;column-gap:18px}
+.cat{break-inside:avoid;background:var(--surf);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px 10px;margin:0 0 18px;scroll-margin-top:130px}
+.cat h3{font:900 22px "Noto Serif TC",serif;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+.cat h3 small{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute)}
+.cat.feat{background:var(--red);color:var(--on);border-color:var(--red)}
+.cat.feat h3 small,.cat.feat .it em{color:#ffd9d2}
+.cat.feat .it{border-color:rgba(255,255,255,.22)}
+.it{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border-bottom:0}
+.it span{flex:1}
+.it em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.it b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.new{font-style:normal;font-size:12px;font-weight:700;background:var(--gold);color:#2a1a00;border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:2px}
 footer{background:var(--redd);color:var(--on);font-size:14px}
 footer p{margin:4px 0}
 @media(max-width:860px){.hero .wrap,.info .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:460px;margin:0 auto}.story{grid-template-columns:minmax(0,1fr)}}
@@ -76,7 +93,7 @@ footer p{margin:4px 0}
 <body>
 <nav class="nav"><div class="wrap">
   <span class="logo">劉媽媽手工大湯圓</span>
-  <a class="hide" href="#info">營業資訊</a><a class="hide" href="#story">我們的特色</a>
+  <a href="#menu">菜單</a><a class="hide" href="#info">營業資訊</a><a class="hide" href="#story">我們的特色</a>
   <a class="cta" href="tel:0981222288">打電話</a>
 </div></nav>
 
@@ -87,7 +104,7 @@ footer p{margin:4px 0}
     <p>內餡包黑豬後腿肉、香菇和蝦米，獲選桃園客家美食推薦一星。店在榮民南路，有大型停車場，開車來最方便。</p>
     <div class="acts">
       <a class="btn y" href="tel:0981222288">打電話 0981-222-288</a>
-      <a class="btn" href="#info">營業時間</a>
+      <a class="btn" href="#menu">看菜單</a>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8A%89%E5%AA%BD%E5%AA%BD%E6%89%8B%E5%B7%A5%E5%A4%A7%E6%B9%AF%E5%9C%93%20%E6%A1%83%E5%9C%92%E5%B8%82%E4%B8%AD%E5%A3%A2%E5%8D%80%E6%A6%AE%E6%B0%91%E5%8D%97%E8%B7%AF665-1%E8%99%9F">開啟地圖</a>
     </div>
     <div class="facts">
@@ -126,6 +143,109 @@ footer p{margin:4px 0}
 </div></header>
 
 <main>
+<section class="band menu" id="menu"><div class="wrap">
+  <div class="head">
+    <h2>菜單</h2>
+    <p class="lede" style="margin:0 0 14px">大湯圓現點現煮，約 15 分鐘。價格以店內點餐機為準。</p>
+  </div>
+  <nav class="chips" aria-label="菜單分類">
+    <a href="#m-ty">湯圓</a><a href="#m-noodle">麵</a><a href="#m-rice">飯</a><a href="#m-dump">水餃</a><a href="#m-soup">湯</a><a href="#m-side">小菜</a><a href="#m-sweet">甜湯</a><a href="#m-drink">飲料</a><a href="#m-frozen">冷凍外帶</a>
+  </nav>
+  <div class="mgrid">
+    <div class="cat feat" id="m-ty"><h3>湯圓 <small>煮熟約 15 分鐘</small></h3>
+      <div class="it"><span>大湯圓 4 顆</span><b>$115</b></div>
+      <div class="it"><span>大湯圓 5 顆</span><b>$130</b></div>
+      <div class="it"><span>大湯圓 6 顆</span><b>$145</b></div>
+      <div class="it"><span>大湯圓 7 顆</span><b>$160</b></div>
+      <div class="it"><span>小湯圓</span><b>$115</b></div>
+      <div class="it"><span>小湯圓＋大湯圓 1 顆</span><b>$130</b></div>
+      <div class="it"><span>小湯圓＋大湯圓 2 顆</span><b>$145</b></div>
+      <div class="it"><span>小湯圓＋大湯圓 3 顆</span><b>$160</b></div>
+      <div class="it"><span>小湯圓＋大湯圓 4 顆</span><b>$175</b></div>
+      <div class="it"><span>純天然繽紛小湯圓</span><b>$135</b></div>
+      <div class="it"><span>繽紛小湯圓＋大湯圓 1 顆</span><b>$145</b></div>
+      <div class="it"><span>繽紛小湯圓＋大湯圓 2 顆</span><b>$160</b></div>
+      <div class="it"><span>繽紛小湯圓＋大湯圓 3 顆</span><b>$175</b></div>
+    </div>
+    <div class="cat" id="m-noodle"><h3>麵</h3>
+      <div class="it"><span>香菇肉絲麵</span><b>$75</b></div>
+      <div class="it"><span>招牌濃香肉燥乾麵</span><b>$75</b></div>
+      <div class="it"><span>香菇肉絲鮮餛飩麵</span><b>$90</b></div>
+      <div class="it"><span>招牌肉燥餛飩乾麵</span><b>$90</b></div>
+    </div>
+    <div class="cat" id="m-rice"><h3>飯</h3>
+      <div class="it"><span>肉燥飯</span><b>$80</b></div>
+      <div class="it"><span>香酥豬排飯</span><b>$110</b></div>
+      <div class="it"><span>控肉飯</span><b>$110</b></div>
+      <div class="it"><span>牛腩飯<i class="new">新品</i></span><b>$130</b></div>
+      <div class="it"><span>香菇肉絲泡飯</span><b>$105</b></div>
+      <div class="it"><span>湯泡飯</span><b>$65</b></div>
+      <div class="it"><span>白飯</span><b>$20</b></div>
+    </div>
+    <div class="cat" id="m-dump"><h3>水餃</h3>
+      <div class="it"><span>韭菜水餃 10 顆</span><b>$95</b></div>
+      <div class="it"><span>韭菜水餃 5 顆</span><b>$50</b></div>
+      <div class="it"><span>湯餃 6 顆</span><b>$95</b></div>
+    </div>
+    <div class="cat" id="m-soup"><h3>湯</h3>
+      <div class="it"><span>貢丸湯</span><b>$55</b></div>
+      <div class="it"><span>餛飩湯</span><b>$75</b></div>
+      <div class="it"><span>肝連湯</span><b>$75</b></div>
+      <div class="it"><span>粉腸湯</span><b>$75</b></div>
+    </div>
+    <div class="cat" id="m-sweet"><h3>甜湯</h3>
+      <div class="it"><span>牛汶水<em>黑糖薑汁</em></span><b>$65</b></div>
+      <div class="it"><span>純天然繽紛牛汶水</span><b>$80</b></div>
+    </div>
+    <div class="cat" id="m-side"><h3>小菜</h3>
+      <div class="it"><span>三層肉白切肉</span><b>$95</b></div>
+      <div class="it"><span>滷大腸</span><b>$85</b></div>
+      <div class="it"><span>肝連肉</span><b>$75</b></div>
+      <div class="it"><span>粉腸</span><b>$75</b></div>
+      <div class="it"><span>單點豬排</span><b>$70</b></div>
+      <div class="it"><span>單點控肉</span><b>$70</b></div>
+      <div class="it"><span>鴨賞</span><b>$60</b></div>
+      <div class="it"><span>無骨鳳爪</span><b>$60</b></div>
+      <div class="it"><span>小魚乾花生</span><b>$60</b></div>
+      <div class="it"><span>燙青菜<em>當日青菜</em></span><b>$55</b></div>
+      <div class="it"><span>豬耳朵</span><b>$55</b></div>
+      <div class="it"><span>皮蛋豆腐</span><b>$55</b></div>
+      <div class="it"><span>筍乾</span><b>$55</b></div>
+      <div class="it"><span>黃金海帶絲</span><b>$55</b></div>
+      <div class="it"><span>百香果青木瓜</span><b>$55</b></div>
+      <div class="it"><span>涼拌黑木耳</span><b>$50</b></div>
+      <div class="it"><span>黃金泡菜</span><b>$50</b></div>
+      <div class="it"><span>大豆干</span><b>$30</b></div>
+      <div class="it"><span>素雞</span><b>$30</b></div>
+      <div class="it"><span>小豆干</span><b>$25</b></div>
+      <div class="it"><span>油豆腐</span><b>$25</b></div>
+      <div class="it"><span>海帶</span><b>$20</b></div>
+      <div class="it"><span>荷包蛋</span><b>$20</b></div>
+      <div class="it"><span>滷蛋</span><b>$15</b></div>
+    </div>
+    <div class="cat" id="m-drink"><h3>飲料</h3>
+      <div class="it"><span>洛神烏梅汁<i class="new">新品</i><em>700mL</em></span><b>$60</b></div>
+      <div class="it"><span>荔枝金萱桂花釀冷泡茶<i class="new">新品</i><em>700mL</em></span><b>$60</b></div>
+      <div class="it"><span>無糖黃金蕎麥茶<i class="new">新品</i></span><b>$60</b></div>
+      <div class="it"><span>原萃日式無糖綠茶<em>580mL</em></span><b>$40</b></div>
+      <div class="it"><span>美利果白葡萄汁<em>450mL</em></span><b>$40</b></div>
+      <div class="it"><span>美利果柳橙汁<em>450mL</em></span><b>$40</b></div>
+      <div class="it"><span>茶裏王日式無糖綠茶<em>600mL</em></span><b>$35</b></div>
+      <div class="it"><span>台鹽海洋鹼性離子水</span><b>$35</b></div>
+      <div class="it"><span>可口可樂<em>350mL</em></span><b>$30</b></div>
+      <div class="it"><span>雪碧<em>350mL</em></span><b>$30</b></div>
+    </div>
+    <div class="cat" id="m-frozen"><h3>冷凍外帶 <small>帶回家自己煮</small></h3>
+      <div class="it"><span>手工大湯圓<em>1 盒 12 顆，附油蔥包</em></span><b>$220</b></div>
+      <div class="it"><span>手工水餃<em>1 包 20 顆</em></span><b>$155</b></div>
+      <div class="it"><span>手工小湯圓<em>1 斤</em></span><b>$110</b></div>
+      <div class="it"><span>手工餛飩<em>1 包 25 顆</em></span><b>$100</b></div>
+      <div class="it"><span>客家油蔥酥<i class="new">新品</i><em>300g</em></span><b>$250</b></div>
+      <div class="it"><span>手工椒麻辣椒醬<i class="new">新品</i></span><b>$250</b></div>
+    </div>
+  </div>
+</div></section>
+
 <section class="band info" id="info"><div class="wrap">
   <div>
     <h2>營業資訊</h2>
