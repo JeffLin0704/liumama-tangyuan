@@ -302,7 +302,7 @@ const DOMAIN='@liumama-tangyuan.example';
 const WD='日一二三四五六';
 const COLORS=['#d1495b','#2e86ab','#e09f3e','#3c9a5f','#8e5ea2','#c4512c','#1f7a8c','#b5838d','#6a994e','#577590'];
 const LATE={from:'20:00',to:'21:00',wage:300}; // 20:00–21:00 這段一律用這個時薪
-const SHIFTS=[['早班','11:00','14:00'],['晚班','17:00','20:00'],['打烊班',LATE.from,LATE.to]];
+const SHIFTS=[['早班','11:00','14:00'],['晚班','17:00','20:00'],['延長晚班','17:00',LATE.to]];
 const BREAKS=[[0,'不休息'],[30,'30 分鐘'],[60,'1 小時']];
 
 const $=id=>document.getElementById(id);
