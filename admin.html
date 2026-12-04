@@ -4,57 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>招牌管理｜劉媽媽手工大湯圓</title>
+<title>網站管理｜劉媽媽手工大湯圓</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.adm{max-width:960px}
-.panel{background:var(--surf);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}
+.adm{max-width:1000px}
+.panel{background:var(--surf);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;scroll-margin-top:150px}
 .panel h2{font-size:24px;margin:0 0 4px}
-.panel>p{margin:0 0 14px;color:var(--mute)}
+.panel>p.d{margin:0 0 14px;color:var(--mute)}
 .login{max-width:420px}
-label{display:block;font-weight:700;margin:12px 0 6px}
-input[type=text],input[type=password]{width:100%;height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
-input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.adm .btn{border-color:var(--red);color:var(--red)}
+label,.lab{display:block;font-weight:700;margin:14px 0 6px}
+.h{font-weight:400;font-size:14px;color:var(--mute);margin-left:6px}
+input[type=text],input[type=password],input[type=url],input[type=tel],input[type=number],input[type=time],textarea{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+textarea{resize:vertical;line-height:1.5}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.adm .btn{border-color:var(--red);color:var(--red);height:44px;padding:0 18px}
 .adm .btn.y{background:var(--red);border-color:var(--red);color:var(--on)}
 .adm .btn[disabled]{opacity:.5;cursor:default}
+.mini{min-width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 10px}
+.mini:hover{border-color:var(--red)}
+.mini.del{color:var(--red)}
+.ck{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+.ck input{width:20px;height:20px;accent-color:var(--red)}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:6px 4px;border-bottom:1.5px solid var(--line);text-align:left;white-space:normal}
+.hrs td:first-child{font-weight:700;width:4.5em}
+.hrs tr.off input[type=time]{opacity:.35}
+.list .it2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ops{display:flex;gap:6px}
+details.mc{border:1.5px solid var(--line);border-radius:16px;margin:10px 0;background:var(--surf)}
+details.mc>summary{cursor:pointer;padding:14px 16px;font:900 20px "Noto Serif TC",serif;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.mc>summary::-webkit-details-marker{display:none}
+details.mc>summary small{font:500 14px "Noto Sans TC",sans-serif;color:var(--mute)}
+details.mc[open]>summary{border-bottom:1.5px solid var(--line)}
+.mcb{padding:6px 16px 16px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 6.5em auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.mhead{font-size:13px;color:var(--mute);font-weight:700;border-bottom:0;padding-bottom:0}
 .slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.prev{display:grid;place-items:center;min-height:170px;background:var(--soft);border-radius:14px;padding:12px;margin:6px 0 4px;overflow:hidden}
-.prev img{max-width:100%;max-height:240px;object-fit:contain;border-radius:8px}
-.prev.logo{background:var(--redd);color:var(--on);min-height:110px}
+.prev{display:grid;place-items:center;min-height:150px;background:var(--soft);border-radius:14px;padding:12px;margin:6px 0 4px;overflow:hidden}
+.prev img{max-width:100%;max-height:220px;object-fit:contain;border-radius:8px}
+.prev.logo{background:var(--redd);color:var(--on);min-height:100px}
 .prev.logo img{max-height:60px}
 .prev em{font-style:normal;color:var(--mute);text-align:center}
 .prev.logo em{color:#ffd9d2;font:900 22px "Noto Serif TC",serif}
 .tag{font-size:13px;font-weight:700;color:var(--mute)}
 .file{display:block;width:100%;font:inherit;font-size:15px;margin-top:10px}
-.msg{min-height:1.6em;margin:10px 0 0;font-weight:700}
+.msg{min-height:1.4em;margin:8px 0 0;font-weight:700}
 .msg.ok{color:#1f7a3a}.msg.bad{color:var(--red)}
-.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
-.tips{font-size:15px;color:var(--mute);margin:0;padding-left:1.2em}
-[hidden]{display:none!important}
-@media(max-width:700px){.slots{grid-template-columns:minmax(0,1fr)}}
+.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.secnav{position:sticky;top:58px;z-index:4;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:8px;scrollbar-width:none}
+.secnav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surf)}
+.savebar{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--bg);border-radius:16px 16px 0 0;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.savebar .btn{border-color:var(--bg);color:var(--bg)}
+.savebar .btn.y{background:var(--gold);border-color:var(--gold);color:#2a1a00}
+.savebar #save-msg{font-weight:700}
+.errs{color:var(--red);font-weight:700;margin:0;padding-left:1.2em}
+@media(max-width:700px){
+  .slots,.g2{grid-template-columns:minmax(0,1fr)}
+  .mrow{grid-template-columns:minmax(0,1fr) 6em;grid-template-areas:"n p" "o o" "c x"}
+  .mrow>:nth-child(1){grid-area:n}.mrow>:nth-child(2){grid-area:o}.mrow>:nth-child(3){grid-area:p}.mrow>:nth-child(4){grid-area:c}.mrow>:nth-child(5){grid-area:x;justify-self:end}
+  .mhead{display:none}
+  .list .it2{grid-template-columns:minmax(0,1fr)}
+  .secnav{top:96px}
+}
 </style>
 </head>
 <body>
 <nav class="nav"><div class="wrap">
   <a class="logo" href="index.html">劉媽媽手工大湯圓</a>
-  <div class="links"><a href="index.html">回網站首頁</a></div>
+  <div class="links"><a href="index.html" target="_blank" rel="noopener">開啟網站</a></div>
 </div></nav>
 
 <header class="band phead"><div class="wrap">
-  <h1>招牌管理</h1>
-  <p>老闆專用：換網站左上角的招牌，和首頁的大圖。</p>
+  <h1>網站管理</h1>
+  <p>老闆專用：修改網站上的文字、營業時間、菜單和招牌圖片。</p>
 </div></header>
 
-<main class="band"><div class="wrap adm">
+<main class="band" style="padding-bottom:0"><div class="wrap adm">
   <p id="boot">載入中…</p>
 
   <section class="panel login" id="login-box" hidden>
     <h2>登入</h2>
-    <p>請輸入網站管理員給你的帳號和密碼。</p>
+    <p class="d">請輸入網站管理員給你的帳號和密碼。</p>
     <form id="login-form" novalidate>
       <label for="acct">帳號</label>
       <input type="text" id="acct" autocomplete="username" autocapitalize="off" spellcheck="false">
@@ -66,61 +101,53 @@ input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </section>
 
   <div id="app" hidden>
-    <div class="who"><span>已登入，可以開始換圖。</span><button class="btn" type="button" id="logout">登出</button></div>
+    <div class="who"><span>已登入。改完文字記得按最下方的「儲存變更」。</span><button class="btn" type="button" id="logout">登出</button></div>
+    <nav class="secnav" aria-label="管理項目">
+      <a href="#s-notice">公告</a><a href="#s-basic">首頁文字</a><a href="#s-contact">聯絡與位置</a><a href="#s-hours">營業時間</a><a href="#s-menu">菜單</a><a href="#s-feat">特色</a><a href="#s-links">連結</a><a href="#s-img">招牌圖片</a><a href="#s-pw">密碼</a>
+    </nav>
 
-    <div class="slots">
-      <section class="panel" data-slot="logo">
-        <h2>招牌（左上角）</h2>
-        <p>每一頁左上角的店名。建議用橫式、背景透明的 PNG，或白底招牌照片。</p>
-        <span class="tag">網站上現在的樣子</span>
-        <div class="prev logo" data-cur></div>
-        <input class="file" type="file" accept="image/png,image/jpeg,image/webp" data-file aria-label="選擇招牌圖片">
-        <div class="row">
-          <button class="btn y" type="button" data-up disabled>上傳並換上</button>
-          <button class="btn" type="button" data-reset>恢復文字店名</button>
+    <div id="editor"></div>
+
+    <section class="panel" id="s-img">
+      <h2>招牌圖片</h2>
+      <p class="d">圖片上傳後馬上生效，不用按「儲存變更」。</p>
+      <div class="slots">
+        <div data-slot="logo">
+          <span class="lab">左上角招牌<span class="h">建議橫式、透明背景 PNG</span></span>
+          <div class="prev logo" data-cur></div>
+          <input class="file" type="file" accept="image/png,image/jpeg,image/webp" data-file aria-label="選擇招牌圖片">
+          <div class="row"><button class="btn y" type="button" data-up disabled>上傳並換上</button><button class="btn" type="button" data-reset>恢復文字店名</button></div>
+          <p class="msg" data-msg role="status"></p>
         </div>
-        <p class="msg" data-msg role="status"></p>
-      </section>
-
-      <section class="panel" data-slot="hero">
-        <h2>首頁大圖</h2>
-        <p>首頁右邊的大圖。建議用橫式的招牌或店面照片，會裁成 4:3。</p>
-        <span class="tag">網站上現在的樣子</span>
-        <div class="prev" data-cur></div>
-        <input class="file" type="file" accept="image/png,image/jpeg,image/webp" data-file aria-label="選擇首頁大圖">
-        <div class="row">
-          <button class="btn y" type="button" data-up disabled>上傳並換上</button>
-          <button class="btn" type="button" data-reset>恢復湯圓插畫</button>
+        <div data-slot="hero">
+          <span class="lab">首頁大圖<span class="h">會裁成 4:3</span></span>
+          <div class="prev" data-cur></div>
+          <input class="file" type="file" accept="image/png,image/jpeg,image/webp" data-file aria-label="選擇首頁大圖">
+          <div class="row"><button class="btn y" type="button" data-up disabled>上傳並換上</button><button class="btn" type="button" data-reset>恢復湯圓插畫</button></div>
+          <p class="msg" data-msg role="status"></p>
         </div>
-        <p class="msg" data-msg role="status"></p>
-      </section>
-    </div>
+      </div>
+    </section>
 
-    <section class="panel">
+    <section class="panel" id="s-pw">
       <h2>修改密碼</h2>
-      <p>第一次登入後，建議換成只有你知道的密碼。</p>
+      <p class="d">第一次登入後，建議換成只有你知道的密碼。</p>
       <form id="pw-form" novalidate>
-        <label for="pw1">新密碼（至少 8 個字）</label>
-        <input type="password" id="pw1" autocomplete="new-password">
-        <label for="pw2">再輸入一次</label>
-        <input type="password" id="pw2" autocomplete="new-password">
+        <div class="g2">
+          <div><label for="pw1">新密碼（至少 8 個字）</label><input type="password" id="pw1" autocomplete="new-password"></div>
+          <div><label for="pw2">再輸入一次</label><input type="password" id="pw2" autocomplete="new-password"></div>
+        </div>
         <div class="row"><button class="btn y" type="submit">更新密碼</button></div>
         <p class="msg" id="pw-msg" role="status"></p>
       </form>
     </section>
 
-    <section class="panel">
-      <h2>小提醒</h2>
-      <ul class="tips">
-        <li>照片太大會自動縮小，手機直接拍的照片也可以上傳。</li>
-        <li>換好後，打開網站重新整理就會看到新的圖。</li>
-        <li>不滿意隨時可以再換，或按「恢復」回到原本的樣子。</li>
-      </ul>
-    </section>
+    <div class="savebar" id="savebar">
+      <span id="save-msg" role="status">所有變更都已儲存</span>
+      <span class="row" style="margin:0"><button class="btn" type="button" id="discard" disabled>放棄變更</button><button class="btn y" type="button" id="save" disabled>儲存變更</button></span>
+    </div>
   </div>
 </div></main>
-
-<footer class="band"><div class="wrap"><p>這個頁面不會出現在網站選單裡，請不要把帳號密碼給別人。</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -130,49 +157,170 @@ const SB_KEY='sb_publishable_HJwzzJiv0mBmsf9vwZ9UPQ_9lQTfaF8';
 const DOMAIN='@liumama-tangyuan.example';
 const BUCKET='branding';
 const PUB=SB_URL+'/storage/v1/object/public/'+BUCKET+'/';
+const WD='日一二三四五六',ORD=[1,2,3,4,5,6,0];
 const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAX={logo:{w:900,h:300},hero:{w:1600,h:1600}};
-let sb=null,settings={logo_url:null,hero_url:null};
+let sb=null,row={logo_url:null,hero_url:null,content:{}},state={},saved='{}';
+const openCats=new Set();
 
-const say=(el,txt,ok)=>{el.textContent=txt;el.className='msg'+(txt?(ok?' ok':' bad'):'')};
-const pathOf=u=>typeof u==='string'&&u.startsWith(PUB)?decodeURIComponent(u.slice(PUB.length)):null;
+/* ---------- 表單產生 ---------- */
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?undefined:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach((k,i)=>{if(a[k]==null)a[k]=/^\d+$/.test(ks[i+1])?[]:{};a=a[k]});a[ks[ks.length-1]]=v};
+const inp=(p,lab,hint='',type='text')=>`<div><label for="f-${p}">${lab}${hint?`<span class="h">${hint}</span>`:''}</label><input type="${type}" id="f-${p}" data-p="${p}" value="${esc(getP(state,p))}"></div>`;
+const area=(p,lab,hint='',rows=3)=>`<div><label for="f-${p}">${lab}${hint?`<span class="h">${hint}</span>`:''}</label><textarea id="f-${p}" data-p="${p}" rows="${rows}">${esc(getP(state,p))}</textarea></div>`;
+const ck=(p,lab)=>`<label class="ck"><input type="checkbox" data-p="${p}" data-t="bool"${getP(state,p)?' checked':''}>${lab}</label>`;
+const ops=(kind,i,j)=>{const a=`data-i="${i}"${j!=null?` data-j="${j}"`:''}`;return `<span class="ops"><button type="button" class="mini" data-act="${kind}-up" ${a} aria-label="上移">↑</button><button type="button" class="mini" data-act="${kind}-down" ${a} aria-label="下移">↓</button><button type="button" class="mini del" data-act="${kind}-del" ${a} aria-label="刪除">刪除</button></span>`};
 
-const showCur=slot=>{
-  const box=document.querySelector(`[data-slot="${slot}"] [data-cur]`),u=settings[slot+'_url'];
-  box.textContent='';
-  if(pathOf(u)){const i=new Image();i.src=u;i.alt='目前的圖片';box.append(i)}
-  else{const e=document.createElement('em');e.textContent=slot==='logo'?'劉媽媽手工大湯圓（文字）':'目前是湯圓插畫';box.append(e)}
+const render=()=>{
+  const s=state,menu=s.menu||[],feats=s.features||[];
+  $('editor').innerHTML=`
+<section class="panel" id="s-notice"><h2>公告</h2><p class="d">會顯示在每一頁最上方的黃色橫條，例如臨時公休、過年營業時間。留白就不顯示。</p>
+${area('notice','公告內容','',2)}</section>
+
+<section class="panel" id="s-basic"><h2>首頁文字</h2><p class="d">店名會出現在每一頁的左上角、頁尾和瀏覽器標題。</p>
+${inp('name','店名')}
+${area('headline','首頁大標題','按 Enter 換行',2)}
+${area('intro','首頁介紹','',3)}
+<span class="lab">首頁黃色標章<span class="h">三格都留白就不顯示</span></span>
+<div class="g3">${inp('badge.top','上排')}${inp('badge.mid','中間大字')}${inp('badge.bottom','下排')}</div>
+${inp('menuNote','菜單頁說明')}
+${inp('infoNote','營業資訊頁說明')}
+${inp('aboutNote','特色頁說明')}</section>
+
+<section class="panel" id="s-contact"><h2>聯絡與位置</h2>
+<div class="g2">${inp('phone','電話','','tel')}${inp('phoneNote','電話旁的說明')}</div>
+<div class="g2">${inp('address','完整地址')}${inp('addressShort','首頁簡短地址')}</div>
+${inp('mapQuery','Google 地圖搜尋文字','按「開啟地圖」時用這段去搜尋')}
+${inp('directions','怎麼到／停車說明')}
+${area('payment','點餐與付款說明','',2)}</section>
+
+<section class="panel" id="s-hours"><h2>營業時間</h2><p class="d">勾選「公休」那天就會顯示公休。首頁的營業狀態會照這裡自動判斷。</p>
+<table class="hrs"><tbody>${ORD.map(d=>{const h=(s.hours||[])[d]||{};return `<tr class="${h.closed?'off':''}"><td>星期${WD[d]}</td><td>${ck(`hours.${d}.closed`,'公休')}</td><td><input type="time" aria-label="星期${WD[d]}開門" data-p="hours.${d}.open" value="${esc(h.open)}"></td><td><input type="time" aria-label="星期${WD[d]}打烊" data-p="hours.${d}.close" value="${esc(h.close)}"></td></tr>`}).join('')}</tbody></table>
+<div class="row"><button type="button" class="mini" data-act="hours-copy">把星期二的時間套用到所有營業日</button></div></section>
+
+<section class="panel" id="s-menu"><h2>菜單</h2><p class="d">點分類名稱展開修改。價格只填數字；填 0 會顯示「時價」。</p>
+${menu.map((c,i)=>`<details class="mc" data-cat="${i}"${openCats.has(i)?' open':''}><summary><span>${esc(c.name||'（未命名分類）')}</span><small>${(c.items||[]).length} 項${c.feat?'・醒目':''}</small></summary><div class="mcb">
+<div class="g2">${inp(`menu.${i}.name`,'分類名稱')}${inp(`menu.${i}.note`,'分類說明','可留白')}</div>
+<div class="row">${ck(`menu.${i}.feat`,'用紅色醒目顯示')}<span style="flex:1"></span>${ops('cat',i)}</div>
+<div class="mrow mhead"><span>品名</span><span>小字說明</span><span>價格</span><span></span><span></span></div>
+${(c.items||[]).map((it,j)=>`<div class="mrow"><input type="text" aria-label="品名" data-p="menu.${i}.items.${j}.name" value="${esc(it.name)}"><input type="text" aria-label="小字說明" placeholder="例如 700mL" data-p="menu.${i}.items.${j}.note" value="${esc(it.note)}"><input type="number" inputmode="numeric" min="0" step="1" aria-label="價格" data-p="menu.${i}.items.${j}.price" data-t="num" value="${esc(it.price)}">${ck(`menu.${i}.items.${j}.isNew`,'新品')}${ops('item',i,j)}</div>`).join('')}
+<div class="row"><button type="button" class="btn" data-act="item-add" data-i="${i}">＋ 新增品項</button></div>
+</div></details>`).join('')}
+<div class="row"><button type="button" class="btn" data-act="cat-add">＋ 新增分類</button></div></section>
+
+<section class="panel" id="s-feat"><h2>特色</h2><p class="d">顯示在「特色」頁。</p>
+<div class="list">${feats.map((f,i)=>`<div class="it2"><input type="text" aria-label="特色標題" placeholder="標題" data-p="features.${i}.title" value="${esc(f.title)}"><input type="text" aria-label="特色說明" placeholder="說明" data-p="features.${i}.text" value="${esc(f.text)}">${ops('feat',i)}</div>`).join('')}</div>
+<div class="row"><button type="button" class="btn" data-act="feat-add">＋ 新增特色</button></div></section>
+
+<section class="panel" id="s-links"><h2>連結</h2><p class="d">要以 https:// 開頭。外送連結留白，網站上就不顯示。</p>
+${inp('orderUrl','線上外帶點餐網址','','url')}
+${inp('foodpanda','foodpanda 店家網址','','url')}
+${inp('ubereats','Uber Eats 店家網址','','url')}</section>
+<div id="errs"></div>`;
+  markDirty();
 };
 
+/* ---------- 編輯與變更狀態 ---------- */
+const markDirty=()=>{
+  const dirty=JSON.stringify(state)!==saved;
+  $('save').disabled=!dirty;$('discard').disabled=!dirty;
+  $('save-msg').textContent=dirty?'有尚未儲存的變更':'所有變更都已儲存';
+};
+$('editor').addEventListener('input',e=>{
+  const el=e.target,p=el.dataset.p;if(!p)return;
+  const t=el.dataset.t;
+  setP(state,p,t==='bool'?el.checked:t==='num'?(el.value===''?'':Number(el.value)):el.value);
+  if(/^hours\.\d\.closed$/.test(p))el.closest('tr').classList.toggle('off',el.checked);
+  if(/^menu\.\d+\.(name|feat)$/.test(p)){const i=+p.split('.')[1],sum=el.closest('details').querySelector('summary');sum.firstElementChild.textContent=state.menu[i].name||'（未命名分類）';sum.lastElementChild.textContent=`${state.menu[i].items.length} 項${state.menu[i].feat?'・醒目':''}`}
+  markDirty();
+});
+$('editor').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.mc')){const i=+d.dataset.cat;d.open?openCats.add(i):openCats.delete(i)}},true);
+const move=(arr,i,d)=>{const j=i+d;if(j<0||j>=arr.length)return false;[arr[i],arr[j]]=[arr[j],arr[i]];return true};
+$('editor').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j,M=state.menu=state.menu||[],F=state.features=state.features||[];
+  const y=window.scrollY;
+  if(a==='cat-add'){M.push({name:'新分類',note:'',feat:false,items:[{name:'',note:'',price:'',isNew:false}]});openCats.add(M.length-1)}
+  else if(a==='cat-up'||a==='cat-down'){const d=a==='cat-up'?-1:1;if(move(M,i,d)){const o=openCats.has(i);openCats.delete(i);if(o)openCats.add(i+d)}}
+  else if(a==='cat-del'){if(!confirm(`確定要刪除「${M[i].name||'這個分類'}」和裡面的 ${M[i].items.length} 個品項嗎？`))return;M.splice(i,1);openCats.clear()}
+  else if(a==='item-add'){M[i].items.push({name:'',note:'',price:'',isNew:false})}
+  else if(a==='item-up')move(M[i].items,j,-1);
+  else if(a==='item-down')move(M[i].items,j,1);
+  else if(a==='item-del')M[i].items.splice(j,1);
+  else if(a==='feat-add')F.push({title:'',text:''});
+  else if(a==='feat-up')move(F,i,-1);
+  else if(a==='feat-down')move(F,i,1);
+  else if(a==='feat-del')F.splice(i,1);
+  else if(a==='hours-copy'){const t=state.hours[2];state.hours.forEach(h=>{if(!h.closed){h.open=t.open;h.close=t.close}})}
+  render();window.scrollTo(0,y);
+  if(a==='item-add'){const r=document.querySelectorAll(`details[data-cat="${i}"] .mrow:not(.mhead)`);const last=r[r.length-1];if(last)last.querySelector('input').focus()}
+});
+
+/* ---------- 檢查與儲存 ---------- */
+const isUrl=u=>/^https?:\/\/[^\s<>"']+$/i.test(u);
+const validate=()=>{
+  const s=state,E=[];
+  if(!String(s.name||'').trim())E.push('店名不能空白');
+  if(!String(s.phone||'').trim())E.push('電話不能空白');
+  for(const k of ['orderUrl','foodpanda','ubereats'])if(s[k]&&!isUrl(s[k].trim()))E.push(`「${{orderUrl:'線上外帶點餐網址',foodpanda:'foodpanda 網址',ubereats:'Uber Eats 網址'}[k]}」要以 https:// 開頭`);
+  (s.hours||[]).forEach((h,d)=>{if(!h.closed&&(!h.open||!h.close||h.open>=h.close))E.push(`星期${WD[d]}的開門時間要早於打烊時間`)});
+  (s.menu||[]).forEach((c,i)=>{
+    if(!String(c.name||'').trim())E.push(`第 ${i+1} 個菜單分類沒有名稱`);
+    (c.items||[]).forEach((it,j)=>{
+      const nm=String(it.name||'').trim();
+      if(!nm&&it.price!==''&&it.price!=null)E.push(`「${c.name}」第 ${j+1} 個品項沒有品名`);
+      if(nm&&(it.price===''||!Number.isInteger(Number(it.price))||Number(it.price)<0))E.push(`「${c.name}」的「${nm}」價格要填 0 以上的整數`);
+    });
+  });
+  return E;
+};
+const clean=s=>{
+  const c=JSON.parse(JSON.stringify(s));
+  for(const k of ['orderUrl','foodpanda','ubereats','phone','name'])if(typeof c[k]==='string')c[k]=c[k].trim();
+  c.menu=(c.menu||[]).map(m=>({...m,name:m.name.trim(),items:(m.items||[]).filter(it=>String(it.name||'').trim()).map(it=>({...it,name:it.name.trim(),price:Number(it.price)}))}));
+  c.features=(c.features||[]).filter(f=>String(f.title||'').trim()||String(f.text||'').trim());
+  return c;
+};
+$('save').addEventListener('click',async()=>{
+  const E=validate();
+  $('errs').innerHTML=E.length?`<section class="panel"><h2>還不能儲存</h2><ul class="errs">${E.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'';
+  if(E.length){$('save-msg').textContent='有 '+E.length+' 個地方要修正（見頁面最下方）';$('errs').scrollIntoView({behavior:'smooth',block:'center'});return}
+  $('save').disabled=true;$('save-msg').textContent='儲存中…';
+  const c=clean(state);
+  const {data,error}=await sb.from('site_settings').update({content:c,updated_at:new Date().toISOString()}).eq('id',1).select('id');
+  if(error||!data||!data.length){$('save-msg').textContent='儲存失敗：'+(error?error.message:'沒有修改權限');$('save').disabled=false;return}
+  state=c;saved=JSON.stringify(c);render();$('save-msg').textContent='已儲存！網站重新整理就會看到。';
+});
+$('discard').addEventListener('click',()=>{if(!confirm('確定要放棄還沒儲存的變更嗎？'))return;state=JSON.parse(saved);$('errs').innerHTML='';render()});
+addEventListener('beforeunload',e=>{if(sb&&JSON.stringify(state)!==saved){e.preventDefault();e.returnValue=''}});
+
+/* ---------- 招牌圖片 ---------- */
+const say=(el,txt,ok)=>{el.textContent=txt;el.className='msg'+(txt?(ok?' ok':' bad'):'')};
+const pathOf=u=>typeof u==='string'&&u.startsWith(PUB)?decodeURIComponent(u.slice(PUB.length)):null;
+const showCur=slot=>{
+  const box=document.querySelector(`[data-slot="${slot}"] [data-cur]`),u=row[slot+'_url'];
+  box.textContent='';
+  if(pathOf(u)){const i=new Image();i.src=u;i.alt='目前的圖片';box.append(i)}
+  else{const e=document.createElement('em');e.textContent=slot==='logo'?(state.name||'店名')+'（文字）':'目前是湯圓插畫';box.append(e)}
+};
 const shrink=(file,{w,h})=>new Promise((res,rej)=>{
   const url=URL.createObjectURL(file),img=new Image();
   img.onload=()=>{
     const r=Math.min(1,w/img.naturalWidth,h/img.naturalHeight);
     const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*r);c.height=Math.round(img.naturalHeight*r);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
-    c.toBlob(b=>{
-      if(b&&b.type==='image/webp')return res(b);
-      c.toBlob(b2=>b2?res(b2):rej(new Error('壓縮失敗')),file.type==='image/png'?'image/png':'image/jpeg',.88);
-    },'image/webp',.88);
+    c.toBlob(b=>{if(b&&b.type==='image/webp')return res(b);c.toBlob(b2=>b2?res(b2):rej(new Error('壓縮失敗')),file.type==='image/png'?'image/png':'image/jpeg',.88)},'image/webp',.88);
   };
   img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('讀不到這張圖片，請換一張 JPG 或 PNG'))};
   img.src=url;
 });
-
-const loadSettings=async()=>{
-  const {data,error}=await sb.from('site_settings').select('logo_url,hero_url').eq('id',1).single();
-  if(error)throw error;settings=data;showCur('logo');showCur('hero');
-};
-
-const save=async(slot,url)=>{
-  const patch={[slot+'_url']:url,updated_at:new Date().toISOString()};
-  const {data,error}=await sb.from('site_settings').update(patch).eq('id',1).select();
-  if(error)throw error;
-  if(!data||!data.length)throw new Error('這個帳號沒有修改權限');
-  const old=pathOf(settings[slot+'_url']);settings[slot+'_url']=url;showCur(slot);
+const saveImg=async(slot,url)=>{
+  const {data,error}=await sb.from('site_settings').update({[slot+'_url']:url,updated_at:new Date().toISOString()}).eq('id',1).select('id');
+  if(error)throw error;if(!data||!data.length)throw new Error('這個帳號沒有修改權限');
+  const old=pathOf(row[slot+'_url']);row[slot+'_url']=url;showCur(slot);
   if(old)await sb.storage.from(BUCKET).remove([old]);
 };
-
 for(const sec of document.querySelectorAll('[data-slot]')){
   const slot=sec.dataset.slot,file=sec.querySelector('[data-file]'),up=sec.querySelector('[data-up]'),msg=sec.querySelector('[data-msg]'),cur=sec.querySelector('[data-cur]');
   file.addEventListener('change',()=>{
@@ -190,22 +338,25 @@ for(const sec of document.querySelectorAll('[data-slot]')){
       const path=`${slot}/${Date.now()}.${ext}`;
       const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:blob.type,cacheControl:'31536000',upsert:false});
       if(error)throw error;
-      await save(slot,PUB+path);
-      file.value='';say(msg,'換好了！打開網站重新整理就會看到。',true);
+      await saveImg(slot,PUB+path);file.value='';say(msg,'換好了！打開網站重新整理就會看到。',true);
     }catch(e){say(msg,'上傳失敗：'+(e.message||'請再試一次'));up.disabled=false}
   });
   sec.querySelector('[data-reset]').addEventListener('click',async()=>{
     say(msg,'處理中…',true);
-    try{await save(slot,null);file.value='';up.disabled=true;say(msg,slot==='logo'?'已恢復文字店名。':'已恢復湯圓插畫。',true)}
+    try{await saveImg(slot,null);file.value='';up.disabled=true;say(msg,slot==='logo'?'已恢復文字店名。':'已恢復湯圓插畫。',true)}
     catch(e){say(msg,'失敗：'+(e.message||'請再試一次'))}
   });
 }
 
+/* ---------- 登入 ---------- */
 const enter=async()=>{
   $('login-box').hidden=true;$('app').hidden=false;
-  try{await loadSettings()}catch(e){say(document.querySelector('[data-slot="logo"] [data-msg]'),'讀取設定失敗，請重新整理')}
+  const {data,error}=await sb.from('site_settings').select('logo_url,hero_url,content').eq('id',1).single();
+  if(error){$('save-msg').textContent='讀取資料失敗，請重新整理';return}
+  row=data;state=JSON.parse(JSON.stringify(data.content||{}));
+  if(!Array.isArray(state.hours)||state.hours.length!==7)state.hours=[0,1,2,3,4,5,6].map(d=>({closed:d===1,open:'10:00',close:'20:00'}));
+  saved=JSON.stringify(state);render();showCur('logo');showCur('hero');
 };
-
 $('login-form').addEventListener('submit',async e=>{
   e.preventDefault();
   let acct=$('acct').value.trim();const pw=$('pw').value;
@@ -219,9 +370,10 @@ $('login-form').addEventListener('submit',async e=>{
   if(!ok){await sb.auth.signOut();return say($('login-msg'),'這個帳號沒有管理權限。')}
   say($('login-msg'),'');$('pw').value='';enter();
 });
-
-$('logout').addEventListener('click',async()=>{await sb.auth.signOut();$('app').hidden=true;$('login-box').hidden=false});
-
+$('logout').addEventListener('click',async()=>{
+  if(JSON.stringify(state)!==saved&&!confirm('還有變更沒有儲存，確定要登出嗎？'))return;
+  await sb.auth.signOut();saved=JSON.stringify(state);$('app').hidden=true;$('login-box').hidden=false;
+});
 $('pw-form').addEventListener('submit',async e=>{
   e.preventDefault();const a=$('pw1').value,b=$('pw2').value;
   if(a.length<8)return say($('pw-msg'),'新密碼至少要 8 個字。');
@@ -230,7 +382,6 @@ $('pw-form').addEventListener('submit',async e=>{
   if(error)return say($('pw-msg'),'更新失敗：'+error.message);
   $('pw1').value='';$('pw2').value='';say($('pw-msg'),'密碼已更新，下次請用新密碼登入。',true);
 });
-
 const boot=async()=>{
   if(!window.supabase){$('boot').textContent='載入失敗，請檢查網路後重新整理。';return}
   sb=window.supabase.createClient(SB_URL,SB_KEY);
