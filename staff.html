@@ -103,7 +103,7 @@ dialog h2{font:900 22px/1.3 "Noto Serif TC",serif;margin:0}
 .days .chip{flex:1 0 0;min-width:44px;justify-content:center;flex-direction:column;gap:0;padding:6px 2px;text-align:center}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .g2 label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
-.sum{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:700}
+.sum{white-space:pre-line;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:700}
 .sum.bad{background:light-dark(#fde8ea,#3a1216);color:light-dark(var(--red),#ff9aa5)}
 .acts{display:flex;gap:10px;align-items:center;margin-top:14px}
 .acts .sp{flex:1}
@@ -227,7 +227,7 @@ dialog h2{font:900 22px/1.3 "Noto Serif TC",serif;margin:0}
           <button class="b" type="button" onclick="print()">列印</button>
         </div>
       </div>
-      <p class="muted small">薪資＝工時 × 時薪（排班當時的時薪）。加班費、勞健保、獎金或扣款沒有算在內，請另外計算。</p>
+      <p class="muted small">薪資＝工時 × 時薪（排班當時的時薪），20:00–21:00 這段一律以時薪 300 計算。加班費、勞健保、獎金或扣款沒有算在內，請另外計算。</p>
     </section>
 
     <!-- 員工 -->
@@ -299,7 +299,8 @@ const SB_KEY='sb_publishable_HJwzzJiv0mBmsf9vwZ9UPQ_9lQTfaF8';
 const DOMAIN='@liumama-tangyuan.example';
 const WD='日一二三四五六';
 const COLORS=['#d1495b','#2e86ab','#e09f3e','#3c9a5f','#8e5ea2','#c4512c','#1f7a8c','#b5838d','#6a994e','#577590'];
-const SHIFTS=[['早班','10:00','14:00'],['晚班','16:00','20:00']];
+const LATE={from:'20:00',to:'21:00',wage:300}; // 20:00–21:00 這段一律用這個時薪
+const SHIFTS=[['早班','10:00','14:00'],['晚班','16:00','20:00'],['延長班',LATE.from,LATE.to]];
 const BREAKS=[[0,'不休息'],[30,'30 分鐘'],[60,'1 小時']];
 
 const $=id=>document.getElementById(id);
@@ -313,6 +314,10 @@ const wday=d=>'週'+WD[d.getDay()];
 const hm=t=>String(t||'').slice(0,5);
 const mins=t=>{const [h,m]=hm(t).split(':').map(Number);return h*60+m};
 const hrsOf=s=>Math.max(0,(mins(s.end_time)-mins(s.start_time)-(s.break_minutes||0))/60);
+/* 拆成一般時段和 20:00–21:00 時段（分鐘）；休息先從一般時段扣 */
+const split=s=>{const a=mins(s.start_time),b=mins(s.end_time);let late=Math.max(0,Math.min(b,mins(LATE.to))-Math.max(a,mins(LATE.from)));let reg=b-a-late-(s.break_minutes||0);if(reg<0){late=Math.max(0,late+reg);reg=0}return{reg,late}};
+const lateWage=s=>s.late_wage??LATE.wage;
+const payOf=s=>{const {reg,late}=split(s);return reg/60*s.hourly_wage+late/60*lateWage(s)};
 const fmtH=h=>String(Math.round(h*100)/100);
 const nt=n=>'$'+Math.round(n).toLocaleString('zh-TW');
 const mondayOf=d=>addD(d,-((d.getDay()+6)%7));
@@ -375,7 +380,7 @@ const drawWeek=()=>{
       '</section>';
   }).join('');
   const per=new Map();
-  for(const s of weekShifts){const p=per.get(s.employee_id)||{h:0,p:0,n:0};p.h+=hrsOf(s);p.p+=hrsOf(s)*s.hourly_wage;p.n++;per.set(s.employee_id,p)}
+  for(const s of weekShifts){const p=per.get(s.employee_id)||{h:0,p:0,n:0};p.h+=hrsOf(s);p.p+=payOf(s);p.n++;per.set(s.employee_id,p)}
   $('wk-sum').innerHTML=per.size?[...per].map(([id,p])=>`<div class="r" style="--c:${colorOf(id)}"><i class="dot"></i><span class="nm">${esc(nameOf(id))}<small>${p.n} 個班</small></span><span class="v"><b>${fmtH(p.h)} 小時</b><small>約 ${nt(p.p)}</small></span></div>`).join(''):'<p class="muted" style="margin:0">這週還沒有排班。按每一天右邊的「＋」開始排。</p>';
 };
 $('week').addEventListener('click',e=>{
@@ -392,7 +397,7 @@ $('wk-copy').addEventListener('click',async()=>{
   if(error)return toast('讀取上週失敗：'+error.message,true);
   if(!data.length)return toast('上週沒有排班可以複製。',true);
   const rows=data.filter(s=>{const e=empById(s.employee_id);return e&&e.active})
-    .map(s=>({employee_id:s.employee_id,work_date:ymd(addD(parseD(s.work_date),7)),start_time:hm(s.start_time),end_time:hm(s.end_time),break_minutes:s.break_minutes,note:s.note,hourly_wage:empById(s.employee_id).hourly_wage}))
+    .map(s=>({employee_id:s.employee_id,work_date:ymd(addD(parseD(s.work_date),7)),start_time:hm(s.start_time),end_time:hm(s.end_time),break_minutes:s.break_minutes,note:s.note,hourly_wage:empById(s.employee_id).hourly_wage,late_wage:LATE.wage}))
     .filter(r=>!clash(weekShifts,r));
   if(!rows.length)return toast('上週的班，這週都已經排好了。');
   if(!confirm(`把上週的 ${rows.length} 個班複製到這週？\n（已經排好的不會重複）`))return;
@@ -439,7 +444,7 @@ const check=()=>{
   else{
     const c=rows.map(r=>[r,clash(weekShifts,r)]).find(([,o])=>o);
     if(c&&parseD(c[0].work_date)>=weekStart&&parseD(c[0].work_date)<=addD(weekStart,6))msg=`${nameOf(f.emp)} 在${wday(parseD(c[0].work_date))}已經有 ${hm(c[1].start_time)}–${hm(c[1].end_time)} 的班，時間重疊了。`;
-    else{bad=false;const h=hrsOf(s);msg=`${nameOf(f.emp)}・${s.start_time}–${s.end_time}・${rows.length>1?`${rows.length} 天，每天 ${fmtH(h)} 小時，共 ${fmtH(h*rows.length)} 小時`:`${fmtH(h)} 小時`}`}
+    else{bad=false;const h=hrsOf(s),L=split(s).late;msg=`${nameOf(f.emp)}・${s.start_time}–${s.end_time}・${rows.length>1?`${rows.length} 天，每天 ${fmtH(h)} 小時，共 ${fmtH(h*rows.length)} 小時`:`${fmtH(h)} 小時`}`+(L?`\n其中 ${LATE.from}–${LATE.to} 這段 ${fmtH(L/60)} 小時，以時薪 ${f.id?lateWage(weekShifts.find(x=>x.id===f.id)||{}):LATE.wage} 計算`:'')}
   }
   el.textContent=msg;el.className='sum'+(bad?' bad':'');$('f-save').disabled=bad;
   return !bad;
@@ -469,7 +474,7 @@ $('shift-form').addEventListener('submit',async e=>{
   const rows=rowsFromForm(),emp=empById(f.emp);$('f-save').disabled=true;
   let error;
   if(f.id){const {id,...r}=rows[0];({error}=await sb.from('shifts').update(r).eq('id',f.id))}
-  else({error}=await sb.from('shifts').insert(rows.map(({id,...r})=>({...r,hourly_wage:emp.hourly_wage}))));
+  else({error}=await sb.from('shifts').insert(rows.map(({id,...r})=>({...r,hourly_wage:emp.hourly_wage,late_wage:LATE.wage}))));
   $('f-save').disabled=false;
   if(error){$('f-sum').textContent='儲存失敗：'+error.message;$('f-sum').className='sum bad';return}
   sessionStorage.setItem('lm-last-emp',f.emp);
@@ -492,7 +497,7 @@ const loadPay=async()=>{
   if(error)return toast('讀取失敗：'+error.message,true);
   payShifts=data;drawPay();
 };
-const sumOf=list=>({n:new Set(list.map(s=>s.work_date)).size,h:list.reduce((t,s)=>t+hrsOf(s),0),p:list.reduce((t,s)=>t+hrsOf(s)*s.hourly_wage,0)});
+const sumOf=list=>({n:new Set(list.map(s=>s.work_date)).size,h:list.reduce((t,s)=>t+hrsOf(s),0),p:list.reduce((t,s)=>t+payOf(s),0)});
 const drawPay=()=>{
   $('pay-list').hidden=!!payEmp;$('pay-one').hidden=!payEmp;
   if(payEmp)return drawPayOne();
@@ -509,7 +514,7 @@ const drawPayOne=()=>{
   $('po-dot').style.setProperty('--c',colorOf(e.id));
   $('po-name').textContent=`${e.name}・${payMonth.getMonth()+1} 月`;
   $('po-stats').innerHTML=`<div><span>上班</span><b>${S.n} 天</b></div><div><span>總工時</span><b>${fmtH(S.h)} 小時</b></div><div><span>應發薪資</span><b>${nt(S.p)}</b></div>`;
-  $('po-rows').innerHTML=list.length?list.map(s=>{const d=parseD(s.work_date);return `<div class="r"><span class="nm">${wday(d)} ${mdd(d)}<small>${hm(s.start_time)}–${hm(s.end_time)}${s.break_minutes?`・休息 ${s.break_minutes} 分`:''}${s.note?`・${esc(s.note)}`:''}</small></span><span class="v"><b>${fmtH(hrsOf(s))} 小時</b><small>${nt(hrsOf(s)*s.hourly_wage)}（時薪 ${s.hourly_wage}）</small></span></div>`}).join('')
+  $('po-rows').innerHTML=list.length?list.map(s=>{const d=parseD(s.work_date);return `<div class="r"><span class="nm">${wday(d)} ${mdd(d)}<small>${hm(s.start_time)}–${hm(s.end_time)}${s.break_minutes?`・休息 ${s.break_minutes} 分`:''}${s.note?`・${esc(s.note)}`:''}</small></span><span class="v"><b>${fmtH(hrsOf(s))} 小時</b><small>${nt(payOf(s))}${(({reg,late})=>!late?`（時薪 ${s.hourly_wage}）`:'（'+[reg&&`${fmtH(reg/60)}h×${s.hourly_wage}`,`${fmtH(late/60)}h×${lateWage(s)}`].filter(Boolean).join('＋')+'）')(split(s))}</small></span></div>`}).join('')
     :'<p class="muted" style="margin:0">這個月沒有排班紀錄。</p>';
   $('po-total').innerHTML=`<span>合計 ${fmtH(S.h)} 小時</span><span>${nt(S.p)}</span>`;
 };
