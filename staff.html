@@ -2,78 +2,145 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>班表與薪資｜劉媽媽手工大湯圓</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.adm{max-width:1240px}
-.panel{background:var(--surf);border:1.5px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
-.panel h2{font-size:24px;margin:0 0 4px}
-.d{margin:0 0 12px;color:var(--mute)}
-.login{max-width:420px}
-label,.lab{display:block;font-weight:700;margin:12px 0 6px}
-input[type=text],input[type=password],input[type=number],input[type=time],input[type=date],input[type=month],input[type=search],select{width:100%;min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.adm .btn,dialog .btn{border-color:var(--red);color:var(--red);height:44px;padding:0 18px}
-.adm .btn.y,dialog .btn.y{background:var(--red);border-color:var(--red);color:var(--on)}
-.btn[disabled]{opacity:.5;cursor:default}
-.mini{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 12px}
-.mini:hover{border-color:var(--red)}
-.msg{min-height:1.4em;margin:8px 0 0;font-weight:700}
-.msg.ok{color:#1f7a3a}.msg.bad{color:var(--red)}
-.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tabs button{height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:var(--on)}
-.wk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.wk h2{font-size:22px;margin:0}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.day{background:var(--soft);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:200px}
-.day.today{outline:3px solid var(--gold)}
-.day.closed{background:repeating-linear-gradient(45deg,var(--soft) 0 10px,var(--surf) 10px 20px)}
-.day h3{margin:0;font-size:16px;display:flex;flex-direction:column;gap:2px;white-space:nowrap}
-.day h3 small{font-size:12px;color:var(--mute);font-weight:500}
-.shift{display:block;width:100%;text-align:left;border:0;border-left:6px solid var(--c,#999);background:var(--surf);border-radius:10px;padding:7px 9px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--line)}
-.shift:hover{outline:2px solid var(--c,#999)}
-.shift b{display:block;font-size:15px}
-.shift span{font-size:13px;color:var(--mute);white-space:nowrap}
-.shift .sn{display:block;white-space:normal;overflow-wrap:anywhere}
-.shift.warn{background:#fff0f0}
-.add{margin-top:auto;border:1.5px dashed var(--line);background:transparent;border-radius:10px;min-height:40px;font:inherit;font-weight:700;color:var(--red);cursor:pointer}
-.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.sum span{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;border-left:6px solid var(--c,#999)}
-table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.t th,.t td{padding:10px 8px;border-bottom:1.5px solid var(--line);text-align:left}
-.t th{font-size:14px;color:var(--mute)}
-.t td.n,.t th.n{text-align:right;white-space:nowrap}
-.t tfoot td{font-weight:700;border-bottom:0;font-size:17px}
-.t tr.click{cursor:pointer}
-.t tr.click:hover td{background:var(--soft)}
-.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
-.big3 div{background:var(--soft);border-radius:14px;padding:12px 14px}
-.big3 span{display:block;font-size:14px;color:var(--mute)}
-.big3 b{font:700 clamp(22px,3vw,30px)/1.2 "Noto Sans TC",sans-serif;white-space:nowrap}
-.ctl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:10px;align-items:end}
-.emp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,8em) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
-.emp .dot{width:14px;height:14px;border-radius:50%;display:inline-block;background:var(--c);margin-right:6px;vertical-align:-1px}
-.ck{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
-.ck input{width:20px;height:20px;accent-color:var(--red)}
-.note{font-size:14px;color:var(--mute);margin:10px 0 0}
-dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--surf);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(20,8,8,.5)}
-dialog form{padding:20px}
-dialog h2{margin:0 0 4px;font-size:22px}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
-.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.warnbox{color:var(--red);font-weight:700;min-height:1.4em;margin:10px 0 0}
-.scroll{overflow-x:auto}
+.st{padding:24px max(5vw,16px) 64px}
+.st .wrap{max-width:1180px}
+.title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.title h1{font-size:30px;margin:0}
+.title p{margin:0;color:var(--mute);font-size:15px}
+.card{background:var(--surf);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
+.card h2{font:900 20px/1.3 "Noto Serif TC",serif;margin:0 0 10px}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=password],input[type=number],input[type=time],input[type=date],input[type=search]{width:100%;min-height:48px;font:inherit;font-size:17px;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surf);font-weight:700;font-size:16px;color:var(--ink);text-decoration:none}
+.b.p{background:var(--red);border-color:var(--red);color:var(--on)}
+.b.w{width:100%}
+.b.del{border:0;background:none;color:var(--red);padding:0 6px}
+.b[disabled]{opacity:.5;cursor:default}
+.ib{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);font-size:22px;font-weight:700;line-height:1;display:inline-grid;place-items:center;flex:none}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c,#999);flex:none;display:inline-block}
 [hidden]{display:none!important}
-@media(max-width:1000px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}.day h3{flex-direction:row;justify-content:space-between;align-items:baseline}}
-@media(max-width:600px){.week{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:minmax(0,1fr)}.big3{grid-template-columns:minmax(0,1fr)}.emp{grid-template-columns:minmax(0,1fr) 7em}.t th,.t td{padding:8px 4px;font-size:14px}}
-@media print{.nav,.phead,.tabs,.wk .row,.add,.no-print,footer,.who{display:none!important}.panel{border:0;padding:0}.week{grid-template-columns:repeat(7,1fr)}body{background:#fff;color:#000}}
+
+/* 分頁：桌機在上方，手機固定在底部 */
+.tabs{display:inline-flex;gap:4px;background:var(--soft);border-radius:16px;padding:4px;margin:0 0 18px}
+.tabs button{border:0;background:none;border-radius:12px;padding:10px 22px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--surf);color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tabs svg{width:20px;height:20px}
+
+/* 週切換 */
+.bar{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.bar .mid{flex:1;text-align:center;min-width:0}
+.bar .mid b{display:block;font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums}
+.bar .mid span{font-size:14px;color:var(--mute)}
+.bar .mid button{border:0;background:none;color:var(--red);font-weight:700;font-size:14px;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}
+
+/* 一週 */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--soft);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:180px;border:2px solid transparent}
+.day.today{border-color:var(--gold)}
+.day.closed{background:repeating-linear-gradient(45deg,var(--soft) 0 10px,var(--surf) 10px 20px)}
+.dh{display:flex;align-items:center;gap:6px}
+.dh .dn{flex:1;min-width:0;line-height:1.25}
+.dh .dn b{font-size:16px}
+.dh .dn span{font-size:14px;color:var(--mute);margin-left:4px}
+.dh .ib{width:36px;height:36px;font-size:20px;color:var(--red);border-color:var(--line);background:var(--surf)}
+.tag{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--gold);color:#2a1a00;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.meta{margin:0;font-size:13px;color:var(--mute)}
+.sh{display:block;width:100%;text-align:left;border:0;border-left:5px solid var(--c,#999);background:var(--surf);border-radius:10px;padding:7px 9px;box-shadow:0 1px 0 var(--line)}
+.sh b{display:block;font-size:15px}
+.sh span{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sh .sn{white-space:normal;overflow-wrap:anywhere}
+.sh em{font-style:normal;white-space:nowrap;display:inline-block}
+
+/* 本週工時與工具 */
+.lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.rows{display:flex;flex-direction:column}
+.r{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.r:last-child{border-bottom:0}
+.r .nm{flex:1;min-width:0;font-weight:700}
+.r .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.r .v{text-align:right;white-space:nowrap}
+.r .v small{display:block;color:var(--mute);font-size:13px}
+button.r{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+button.r:hover{background:var(--soft)}
+.chev{color:var(--mute);font-size:20px}
+.tools{display:grid;gap:8px}
+
+/* 薪資 */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.stats span{display:block;font-size:13px;color:var(--mute)}
+.stats b{font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st .back{border:0;background:none;color:var(--red);font-weight:700;padding:6px 0;margin:0 0 6px;font-size:16px}
+.who{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.who h2{margin:0}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0 0;border-top:2px solid var(--ink);margin-top:4px}
+
+/* 對話框（手機是從底部滑出） */
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--surf);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,8,8,.5)}
+dialog form{padding:20px 20px 16px}
+dialog h2{font:900 22px/1.3 "Noto Serif TC",serif;margin:0}
+.ask{font-weight:700;margin:16px 0 8px;font-size:15px}
+.ask small{font-weight:400;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:static;padding:0;margin:0;overflow:visible;background:none}
+.chip{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;line-height:1.2;text-align:left}
+.chip small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.chip[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--on)}
+.chip[aria-pressed=true] small{color:var(--on);opacity:.85}
+.chip[aria-pressed=true] .dot{box-shadow:0 0 0 2px var(--on)}
+.days .chip{flex:1 0 0;min-width:44px;justify-content:center;flex-direction:column;gap:0;padding:6px 2px;text-align:center}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.g2 label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
+.sum{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-weight:700}
+.sum.bad{background:light-dark(#fde8ea,#3a1216);color:light-dark(var(--red),#ff9aa5)}
+.acts{display:flex;gap:10px;align-items:center;margin-top:14px}
+.acts .sp{flex:1}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-weight:700;min-height:48px;cursor:pointer}
+.sw input{width:24px;height:24px;accent-color:var(--red)}
+
+/* 提示訊息 */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;background:#1c1414;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.bad{background:var(--red)}
+
+@media(max-width:1000px){
+  .week{grid-template-columns:minmax(0,1fr)}
+  .day{min-height:0;padding:10px 12px}
+  .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:9px 12px}
+  .sh b{flex:1}
+  .sh .sn{flex-basis:100%}
+  .lower{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .nav .links{order:0;width:auto;padding:0}
+  .nav .links a[aria-current]{display:none}
+  .st{padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+  .title{margin:0 0 12px}
+  .title h1{font-size:24px}
+  .title p{display:none}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;border-radius:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--surf);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .tabs button{flex-direction:column;gap:2px;padding:6px 0;font-size:13px;box-shadow:none!important}
+  .tabs button[aria-selected=true]{background:var(--soft)}
+  .tabs svg{width:24px;height:24px}
+  .card{padding:14px;border-radius:16px}
+  .stats b{font-size:18px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92dvh}
+  dialog form{padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+  .acts .b.p{flex:1}
+}
+@media print{.nav,.tabs,.tools,.dh .ib,.noprint,.toast{display:none!important}.st{padding:0}.week{grid-template-columns:repeat(7,1fr)}.day{border:1px solid #ccc}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
@@ -82,102 +149,147 @@ dialog h2{margin:0 0 4px;font-size:22px}
   <div class="links"><a href="admin.html">網站內容</a><a href="staff.html" aria-current="page">班表與薪資</a></div>
 </div></nav>
 
-<header class="band phead"><div class="wrap">
-  <h1>班表與薪資</h1>
-  <p>老闆專用：排班、看每個人做了幾小時、算薪水。只有老闆帳號看得到。</p>
-</div></header>
-
-<main class="band"><div class="wrap adm">
+<main class="st"><div class="wrap">
+  <div class="title"><h1>班表與薪資</h1><p>老闆專用，只有老闆帳號看得到。</p></div>
   <p id="boot">載入中…</p>
 
-  <section class="panel login" id="login-box" hidden>
+  <section class="card" id="login-box" style="max-width:420px" hidden>
     <h2>登入</h2>
-    <p class="d">請用網站管理的帳號密碼登入。</p>
+    <p class="muted small" style="margin:0">請用網站管理的帳號密碼登入。</p>
     <form id="login-form" novalidate>
-      <label for="acct">帳號</label><input type="text" id="acct" autocomplete="username" autocapitalize="off" spellcheck="false">
-      <label for="pw">密碼</label><input type="password" id="pw" autocomplete="current-password">
-      <div class="row" style="margin-top:14px"><button class="btn y" type="submit" id="login-btn">登入</button></div>
-      <p class="msg" id="login-msg" role="status"></p>
+      <label class="f" for="acct">帳號</label><input type="text" id="acct" autocomplete="username" autocapitalize="off" spellcheck="false">
+      <label class="f" for="pw">密碼</label><input type="password" id="pw" autocomplete="current-password">
+      <button class="b p w" type="submit" id="login-btn" style="margin-top:16px">登入</button>
+      <p class="small" id="login-msg" role="status" style="color:var(--red);font-weight:700;min-height:1.4em"></p>
     </form>
+    <p class="small" style="margin:0"><a href="admin.html">回網站內容管理</a></p>
   </section>
 
   <div id="app" hidden>
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" data-tab="sched" aria-selected="true">班表</button>
-      <button type="button" role="tab" data-tab="pay" aria-selected="false">薪資</button>
-      <button type="button" role="tab" data-tab="emp" aria-selected="false">員工</button>
+    <div class="tabs" role="tablist" aria-label="功能">
+      <button type="button" role="tab" data-tab="sched" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>班表</button>
+      <button type="button" role="tab" data-tab="pay" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/><path d="M6 10v5M18 10v5"/></svg>薪資</button>
+      <button type="button" role="tab" data-tab="emp" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></svg>員工</button>
     </div>
 
     <!-- 班表 -->
-    <section class="panel" id="tab-sched">
-      <div class="wk">
-        <h2 id="wk-label"></h2>
-        <div class="row">
-          <button class="mini" type="button" id="wk-prev">‹ 上週</button>
-          <button class="mini" type="button" id="wk-now">本週</button>
-          <button class="mini" type="button" id="wk-next">下週 ›</button>
-          <button class="btn" type="button" id="wk-copy">複製上週班表到這週</button>
-          <button class="btn" type="button" id="wk-text">複製成文字（傳 LINE）</button>
-          <button class="btn" type="button" onclick="print()">列印</button>
+    <section id="tab-sched">
+      <div class="card" id="no-emp" hidden>
+        <h2>先新增員工</h2>
+        <p class="muted" style="margin:0 0 12px">要先有員工名單，才能開始排班。</p>
+        <button class="b p" type="button" data-go="emp">＋ 新增員工</button>
+      </div>
+      <div class="bar">
+        <button class="ib" type="button" id="wk-prev" aria-label="上一週">‹</button>
+        <div class="mid"><b id="wk-label"></b><span id="wk-rel"></span> <button type="button" id="wk-now" hidden>回到本週</button></div>
+        <button class="ib" type="button" id="wk-next" aria-label="下一週">›</button>
+      </div>
+      <div class="week" id="week"></div>
+      <div class="lower">
+        <div class="card" style="margin:0">
+          <h2>這週工時</h2>
+          <div class="rows" id="wk-sum"></div>
+        </div>
+        <div class="card tools" style="margin:0">
+          <h2 style="margin:0">快速工具</h2>
+          <button class="b w" type="button" id="wk-copy">複製上週的班到這週</button>
+          <button class="b w" type="button" id="wk-text">複製班表文字（貼到 LINE）</button>
+          <button class="b w" type="button" onclick="print()">列印這週班表</button>
         </div>
       </div>
-      <p class="msg" id="wk-msg" role="status"></p>
-      <div class="week" id="week"></div>
-      <div class="sum" id="wk-sum"></div>
-      <p class="note">點一個班可以修改或刪除。斜線底色是店休日。</p>
     </section>
 
     <!-- 薪資 -->
-    <section class="panel" id="tab-pay" hidden>
-      <h2>薪資</h2>
-      <p class="d">輸入員工名字看他這個月的每一天工時；不輸入就看全部員工的總表。</p>
-      <div class="ctl">
-        <div><label for="pay-month">月份</label><input type="month" id="pay-month"></div>
-        <div><label for="pay-name">員工名字</label><input type="search" id="pay-name" list="emp-names" placeholder="輸入名字，例如 小明" autocomplete="off"><datalist id="emp-names"></datalist></div>
-        <div class="row no-print"><button class="btn" type="button" id="pay-all">看全部</button></div>
+    <section id="tab-pay" hidden>
+      <div class="bar">
+        <button class="ib" type="button" id="pm-prev" aria-label="上個月">‹</button>
+        <div class="mid"><b id="pm-label"></b><span>薪資</span></div>
+        <button class="ib" type="button" id="pm-next" aria-label="下個月">›</button>
       </div>
-      <div id="pay-out"></div>
-      <p class="note">薪資＝工時 × 時薪（排班當時的時薪）。加班費、勞健保、獎金或扣款沒有算在內，請另外計算。</p>
+      <div id="pay-list">
+        <div class="stats two" id="pay-tot"></div>
+        <div class="card">
+          <input type="search" id="pay-q" placeholder="輸入員工名字找人" autocomplete="off" aria-label="輸入員工名字找人">
+          <div class="rows" id="pay-rows" style="margin-top:6px"></div>
+        </div>
+      </div>
+      <div id="pay-one" hidden>
+        <button class="back" type="button" id="pay-back">‹ 全部員工</button>
+        <div class="who"><i class="dot" id="po-dot" style="width:16px;height:16px"></i><h2 id="po-name"></h2></div>
+        <div class="stats" id="po-stats"></div>
+        <div class="card">
+          <h2>每天工時</h2>
+          <div class="rows" id="po-rows"></div>
+          <div class="total" id="po-total"></div>
+        </div>
+        <div class="g2 noprint">
+          <button class="b" type="button" id="po-copy">複製薪資明細</button>
+          <button class="b" type="button" onclick="print()">列印</button>
+        </div>
+      </div>
+      <p class="muted small">薪資＝工時 × 時薪（排班當時的時薪）。加班費、勞健保、獎金或扣款沒有算在內，請另外計算。</p>
     </section>
 
     <!-- 員工 -->
-    <section class="panel" id="tab-emp" hidden>
-      <h2>員工</h2>
-      <p class="d">改時薪只會影響之後新排的班，已經排好的班維持原本的時薪。離職的人取消勾選「在職」就好，舊的工時紀錄會保留。</p>
-      <div id="emp-list"></div>
-      <form id="emp-add" class="emp" novalidate>
-        <input type="text" id="new-name" placeholder="新員工名字" aria-label="新員工名字">
-        <input type="number" id="new-wage" inputmode="numeric" min="0" step="1" value="196" aria-label="時薪">
-        <button class="btn y" type="submit">＋ 新增員工</button>
-        <span></span>
-      </form>
-      <p class="msg" id="emp-msg" role="status"></p>
-      <p class="note">預設時薪 196 元是 2026 年的基本工資時薪，請依實際約定修改。</p>
+    <section id="tab-emp" hidden>
+      <button class="b p w" type="button" id="emp-new" style="margin:0 0 14px">＋ 新增員工</button>
+      <div class="card"><h2>在職</h2><div class="rows" id="emp-on"></div></div>
+      <div class="card" id="emp-off-box" hidden><h2>已離職</h2><p class="muted small" style="margin:-4px 0 4px">舊的工時紀錄會保留，薪資頁仍查得到。</p><div class="rows" id="emp-off"></div></div>
     </section>
   </div>
 </div></main>
 
-<dialog id="dlg">
+<!-- 排班 -->
+<dialog id="dlg" aria-labelledby="f-title">
   <form id="shift-form" novalidate>
-    <h2 id="dlg-title">排班</h2>
-    <label for="s-emp">員工</label><select id="s-emp"></select>
-    <label for="s-date">日期</label><input type="date" id="s-date">
-    <div class="pre" id="presets"></div>
-    <div class="g2">
-      <div><label for="s-start">上班</label><input type="time" id="s-start" step="900"></div>
-      <div><label for="s-end">下班</label><input type="time" id="s-end" step="900"></div>
+    <h2 id="f-title">排班</h2>
+    <p class="ask">誰上班？</p>
+    <div class="chips" id="f-emps"></div>
+    <div id="f-days-box">
+      <p class="ask">哪幾天？ <small>可以一次選好幾天</small></p>
+      <div class="chips days" id="f-days"></div>
     </div>
-    <div class="g2">
-      <div><label for="s-break">休息（分鐘，不算工時）</label><input type="number" id="s-break" inputmode="numeric" min="0" step="5" value="0"></div>
-      <div><label for="s-note">備註</label><input type="text" id="s-note" placeholder="可留白"></div>
+    <div id="f-date-box" hidden>
+      <label class="f" for="f-date">日期</label><input type="date" id="f-date">
     </div>
-    <p class="warnbox" id="s-warn" role="status"></p>
-    <div class="row" style="justify-content:space-between;margin-top:10px">
-      <button class="btn" type="button" id="s-del">刪除這個班</button>
-      <span class="row"><button class="btn" type="button" id="s-cancel">取消</button><button class="btn y" type="submit" id="s-save">儲存</button></span>
+    <p class="ask">哪個班？</p>
+    <div class="chips" id="f-types"></div>
+    <div class="g2" style="margin-top:10px">
+      <div><label for="f-start">上班</label><input type="time" id="f-start" step="900"></div>
+      <div><label for="f-end">下班</label><input type="time" id="f-end" step="900"></div>
+    </div>
+    <p class="ask">休息時間 <small>不算工時</small></p>
+    <div class="chips" id="f-brk"></div>
+    <label class="f" for="f-note">備註 <small class="muted" style="font-weight:400">可不填</small></label>
+    <input type="text" id="f-note" placeholder="例如：負責包湯圓">
+    <p class="sum" id="f-sum" role="status"></p>
+    <div class="acts">
+      <button class="b del" type="button" id="f-del">刪除</button>
+      <span class="sp"></span>
+      <button class="b" type="button" data-close>取消</button>
+      <button class="b p" type="submit" id="f-save">儲存</button>
     </div>
   </form>
 </dialog>
+
+<!-- 員工資料 -->
+<dialog id="edlg" aria-labelledby="e-title">
+  <form id="emp-form" novalidate>
+    <h2 id="e-title">新增員工</h2>
+    <label class="f" for="e-name">名字</label><input type="text" id="e-name" placeholder="例如：小美" autocomplete="off">
+    <label class="f" for="e-wage">時薪（元）</label><input type="number" id="e-wage" inputmode="numeric" min="0" step="1">
+    <p class="muted small" style="margin:6px 0 0" id="e-hint">2026 年基本工資時薪是 196 元，請依實際約定填寫。</p>
+    <label class="sw" id="e-active-box"><span>在職中<small class="muted" style="display:block;font-weight:400;font-size:13px">離職的人取消勾選，就不會出現在排班名單</small></span><input type="checkbox" id="e-active"></label>
+    <p class="sum bad" id="e-err" role="status" hidden></p>
+    <div class="acts">
+      <span class="sp"></span>
+      <button class="b" type="button" data-close>取消</button>
+      <button class="b p" type="submit" id="e-save">儲存</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -187,38 +299,52 @@ const SB_KEY='sb_publishable_HJwzzJiv0mBmsf9vwZ9UPQ_9lQTfaF8';
 const DOMAIN='@liumama-tangyuan.example';
 const WD='日一二三四五六';
 const COLORS=['#d1495b','#2e86ab','#e09f3e','#3c9a5f','#8e5ea2','#c4512c','#1f7a8c','#b5838d','#6a994e','#577590'];
+const SHIFTS=[['早班','10:00','14:00'],['晚班','16:00','20:00']];
+const BREAKS=[[0,'不休息'],[30,'30 分鐘'],[60,'1 小時']];
+
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const md=d=>`${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
+const mdd=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const wday=d=>'週'+WD[d.getDay()];
 const hm=t=>String(t||'').slice(0,5);
 const mins=t=>{const [h,m]=hm(t).split(':').map(Number);return h*60+m};
 const hrsOf=s=>Math.max(0,(mins(s.end_time)-mins(s.start_time)-(s.break_minutes||0))/60);
-const fmtH=h=>(Math.round(h*100)/100).toLocaleString('zh-TW',{maximumFractionDigits:2});
+const fmtH=h=>String(Math.round(h*100)/100);
 const nt=n=>'$'+Math.round(n).toLocaleString('zh-TW');
 const mondayOf=d=>addD(d,-((d.getDay()+6)%7));
 
-let sb=null,emps=[],storeHours=null,weekStart=mondayOf(new Date()),weekShifts=[],editing=null;
+let sb=null,emps=[],storeHours=null,weekShifts=[],payShifts=[];
+let weekStart=mondayOf(new Date()),payMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),payEmp=null;
 const empById=id=>emps.find(e=>e.id===id);
 const colorOf=id=>{const i=emps.findIndex(e=>e.id===id);return COLORS[(i<0?0:i)%COLORS.length]};
-const say=(el,t,ok)=>{el.textContent=t;el.className=(el.className.includes('warnbox')?'warnbox':'msg')+(t&&!el.className.includes('warnbox')?(ok?' ok':' bad'):'')};
+const nameOf=id=>(empById(id)||{}).name||'（已刪除）';
+const dayInfo=d=>storeHours&&storeHours[d.getDay()];
+const isClosed=d=>{const h=dayInfo(d);return !!(h&&h.closed)};
+const fullDay=d=>{const h=dayInfo(d);return h&&!h.closed?[h.open,h.close]:['10:00','20:00']};
+
+let toastT;
+const toast=(t,bad)=>{const el=$('toast');el.textContent=t;el.className='toast'+(bad?' bad':'');el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,bad?4000:2500)};
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
 
 /* ---------- 分頁 ---------- */
-for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>{
-  for(const x of document.querySelectorAll('[data-tab]'))x.setAttribute('aria-selected',String(x===b));
-  for(const t of ['sched','pay','emp'])$('tab-'+t).hidden=t!==b.dataset.tab;
-  if(b.dataset.tab==='pay')loadPay();
-});
+const showTab=t=>{
+  for(const x of document.querySelectorAll('[data-tab]'))x.setAttribute('aria-selected',String(x.dataset.tab===t));
+  for(const k of ['sched','pay','emp'])$('tab-'+k).hidden=k!==t;
+  if(t==='pay')loadPay();
+  scrollTo({top:0});
+};
+for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>showTab(b.dataset.tab));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){showTab(g.dataset.go);if(g.dataset.go==='emp')openEmp(null)}});
+for(const b of document.querySelectorAll('[data-close]'))b.addEventListener('click',()=>b.closest('dialog').close());
 
 /* ---------- 資料 ---------- */
 const loadEmps=async()=>{
   const {data,error}=await sb.from('employees').select('*').order('created_at');
-  if(error)throw error;emps=data;
-  $('emp-names').innerHTML=emps.map(e=>`<option value="${esc(e.name)}">`).join('');
-  drawEmps();
+  if(error)throw error;emps=data;drawEmps();
 };
 const loadStore=async()=>{
   const {data}=await sb.from('site_settings').select('content').eq('id',1).single();
@@ -227,185 +353,225 @@ const loadStore=async()=>{
 
 /* ---------- 班表 ---------- */
 const loadWeek=async()=>{
-  const end=addD(weekStart,6);
-  $('wk-label').textContent=`${md(weekStart)} – ${md(end)}`;
-  say($('wk-msg'),'');
-  const {data,error}=await sb.from('shifts').select('*').gte('work_date',ymd(weekStart)).lte('work_date',ymd(end)).order('start_time');
-  if(error){say($('wk-msg'),'讀取班表失敗：'+error.message);return}
+  const {data,error}=await sb.from('shifts').select('*').gte('work_date',ymd(weekStart)).lte('work_date',ymd(addD(weekStart,6))).order('start_time');
+  if(error)return toast('讀取班表失敗：'+error.message,true);
   weekShifts=data;drawWeek();
 };
-const overlaps=(list,s)=>list.some(o=>o.id!==s.id&&o.employee_id===s.employee_id&&o.work_date===s.work_date&&mins(s.start_time)<mins(o.end_time)&&mins(o.start_time)<mins(s.end_time));
+const clash=(list,s)=>list.find(o=>o.id!==s.id&&o.employee_id===s.employee_id&&o.work_date===s.work_date&&mins(s.start_time)<mins(o.end_time)&&mins(o.start_time)<mins(s.end_time));
 const drawWeek=()=>{
+  const off=Math.round((weekStart-mondayOf(new Date()))/6048e5);
+  $('wk-label').textContent=`${mdd(weekStart)} – ${mdd(addD(weekStart,6))}`;
+  $('wk-rel').textContent=off===0?'本週':off===1?'下週':off===-1?'上週':off>0?`${off} 週後`:`${-off} 週前`;
+  $('wk-now').hidden=off===0;
+  $('no-emp').hidden=emps.some(e=>e.active);
   const today=ymd(new Date());
   $('week').innerHTML=[0,1,2,3,4,5,6].map(i=>{
-    const d=addD(weekStart,i),k=ymd(d),list=weekShifts.filter(s=>s.work_date===k);
-    const closed=storeHours&&storeHours[d.getDay()]&&storeHours[d.getDay()].closed;
-    const tot=list.reduce((a,s)=>a+hrsOf(s),0);
-    return `<div class="day${k===today?' today':''}${closed?' closed':''}"><h3>${md(d)}<small>${closed?'店休':list.length?`${list.length} 人・${fmtH(tot)} 小時`:''}</small></h3>`+
-      list.map(s=>{const e=empById(s.employee_id);return `<button type="button" class="shift${overlaps(weekShifts,s)?' warn':''}" style="--c:${colorOf(s.employee_id)}" data-id="${s.id}"><b>${esc(e?e.name:'（已刪除）')}</b><span>${hm(s.start_time)}–${hm(s.end_time)}・${fmtH(hrsOf(s))}h</span>${s.note?`<span class="sn">${esc(s.note)}</span>`:''}</button>`}).join('')+
-      `<button type="button" class="add" data-date="${k}">＋ 排班</button></div>`;
+    const d=addD(weekStart,i),k=ymd(d),list=weekShifts.filter(s=>s.work_date===k),closed=isClosed(d);
+    const people=new Set(list.map(s=>s.employee_id)).size,tot=list.reduce((a,s)=>a+hrsOf(s),0);
+    const meta=list.length?`${people} 人・${fmtH(tot)} 小時`:closed?'店休':'還沒排班';
+    return `<section class="day${k===today?' today':''}${closed?' closed':''}">
+<div class="dh"><div class="dn"><b>${wday(d)}</b><span>${mdd(d)}</span>${k===today?'<i class="tag">今天</i>':''}<p class="meta">${meta}</p></div><button class="ib" type="button" data-add="${k}" aria-label="${wday(d)} ${mdd(d)} 排班">＋</button></div>`+
+      list.map(s=>`<button type="button" class="sh" style="--c:${colorOf(s.employee_id)}" data-id="${s.id}"><b>${esc(nameOf(s.employee_id))}</b><span>${hm(s.start_time)}–${hm(s.end_time)}<em>・${fmtH(hrsOf(s))} 小時</em></span>${s.note?`<span class="sn">${esc(s.note)}</span>`:''}</button>`).join('')+
+      '</section>';
   }).join('');
-  const per={};weekShifts.forEach(s=>{per[s.employee_id]=(per[s.employee_id]||0)+hrsOf(s)});
-  $('wk-sum').innerHTML=Object.keys(per).length?'<span style="border:0;background:none;padding-left:0"><b>本週工時</b></span>'+Object.entries(per).map(([id,h])=>`<span style="--c:${colorOf(id)}">${esc((empById(id)||{}).name||'？')} ${fmtH(h)} 小時</span>`).join(''):'';
+  const per=new Map();
+  for(const s of weekShifts){const p=per.get(s.employee_id)||{h:0,p:0,n:0};p.h+=hrsOf(s);p.p+=hrsOf(s)*s.hourly_wage;p.n++;per.set(s.employee_id,p)}
+  $('wk-sum').innerHTML=per.size?[...per].map(([id,p])=>`<div class="r" style="--c:${colorOf(id)}"><i class="dot"></i><span class="nm">${esc(nameOf(id))}<small>${p.n} 個班</small></span><span class="v"><b>${fmtH(p.h)} 小時</b><small>約 ${nt(p.p)}</small></span></div>`).join(''):'<p class="muted" style="margin:0">這週還沒有排班。按每一天右邊的「＋」開始排。</p>';
 };
 $('week').addEventListener('click',e=>{
-  const sh=e.target.closest('.shift'),add=e.target.closest('.add');
+  const sh=e.target.closest('.sh'),add=e.target.closest('[data-add]');
   if(sh)openShift(weekShifts.find(s=>s.id===sh.dataset.id));
-  else if(add)openShift(null,add.dataset.date);
+  else if(add)openShift(null,add.dataset.add);
 });
-$('wk-prev').addEventListener('click',()=>{weekStart=addD(weekStart,-7);loadWeek()});
-$('wk-next').addEventListener('click',()=>{weekStart=addD(weekStart,7);loadWeek()});
-$('wk-now').addEventListener('click',()=>{weekStart=mondayOf(new Date());loadWeek()});
+const goWeek=d=>{weekStart=d;loadWeek()};
+$('wk-prev').addEventListener('click',()=>goWeek(addD(weekStart,-7)));
+$('wk-next').addEventListener('click',()=>goWeek(addD(weekStart,7)));
+$('wk-now').addEventListener('click',()=>goWeek(mondayOf(new Date())));
 $('wk-copy').addEventListener('click',async()=>{
-  const ps=addD(weekStart,-7),pe=addD(weekStart,-1);
-  const {data,error}=await sb.from('shifts').select('*').gte('work_date',ymd(ps)).lte('work_date',ymd(pe));
-  if(error)return say($('wk-msg'),'讀取上週失敗：'+error.message);
-  if(!data.length)return say($('wk-msg'),'上週沒有班可以複製。');
-  const rows=data.filter(s=>{const e=empById(s.employee_id);return e&&e.active}).map(s=>({employee_id:s.employee_id,work_date:ymd(addD(parseD(s.work_date),7)),start_time:s.start_time,end_time:s.end_time,break_minutes:s.break_minutes,note:s.note,hourly_wage:empById(s.employee_id).hourly_wage}))
-    .filter(r=>!overlaps(weekShifts,r));
-  if(!rows.length)return say($('wk-msg'),'上週的班這週都已經有了。');
-  if(!confirm(`要把上週的 ${rows.length} 個班複製到這週嗎？（已經排好的不會重複）`))return;
+  const {data,error}=await sb.from('shifts').select('*').gte('work_date',ymd(addD(weekStart,-7))).lte('work_date',ymd(addD(weekStart,-1)));
+  if(error)return toast('讀取上週失敗：'+error.message,true);
+  if(!data.length)return toast('上週沒有排班可以複製。',true);
+  const rows=data.filter(s=>{const e=empById(s.employee_id);return e&&e.active})
+    .map(s=>({employee_id:s.employee_id,work_date:ymd(addD(parseD(s.work_date),7)),start_time:hm(s.start_time),end_time:hm(s.end_time),break_minutes:s.break_minutes,note:s.note,hourly_wage:empById(s.employee_id).hourly_wage}))
+    .filter(r=>!clash(weekShifts,r));
+  if(!rows.length)return toast('上週的班，這週都已經排好了。');
+  if(!confirm(`把上週的 ${rows.length} 個班複製到這週？\n（已經排好的不會重複）`))return;
   const {error:e2}=await sb.from('shifts').insert(rows);
-  if(e2)return say($('wk-msg'),'複製失敗：'+e2.message);
-  await loadWeek();say($('wk-msg'),`已複製 ${rows.length} 個班。`,true);
+  if(e2)return toast('複製失敗：'+e2.message,true);
+  await loadWeek();toast(`已複製 ${rows.length} 個班`);
 });
 $('wk-text').addEventListener('click',async()=>{
   const lines=[`【班表】${$('wk-label').textContent}`];
-  for(let i=0;i<7;i++){const d=addD(weekStart,i),k=ymd(d),list=weekShifts.filter(s=>s.work_date===k);
-    const closed=storeHours&&storeHours[d.getDay()]&&storeHours[d.getDay()].closed;
-    lines.push(`${md(d)}　`+(list.length?list.map(s=>`${(empById(s.employee_id)||{}).name||'？'} ${hm(s.start_time)}-${hm(s.end_time)}`).join('、'):closed?'店休':'（未排）'))}
-  try{await navigator.clipboard.writeText(lines.join('\n'));say($('wk-msg'),'已複製，可以貼到 LINE 群組。',true)}
-  catch(e){say($('wk-msg'),'無法自動複製，請改用「列印」。')}
+  for(let i=0;i<7;i++){const d=addD(weekStart,i),list=weekShifts.filter(s=>s.work_date===ymd(d));
+    lines.push(`${wday(d)} ${mdd(d)}　`+(list.length?list.map(s=>`${nameOf(s.employee_id)} ${hm(s.start_time)}-${hm(s.end_time)}`).join('、'):isClosed(d)?'店休':'—'))}
+  const ok=await copyText(lines.join('\n'));toast(ok?'已複製，可以到 LINE 群組貼上':'無法自動複製，請改用列印',!ok);
 });
 
 /* ---------- 排班視窗 ---------- */
-const presets=()=>{
-  const d=$('s-date').value?parseD($('s-date').value):new Date(),h=storeHours&&storeHours[d.getDay()];
-  const o=h&&!h.closed?h.open:'10:00',c=h&&!h.closed?h.close:'20:00';
-  const P=[['全天',o,c],['早班','10:00','14:00'],['晚班','16:00','20:00']];
-  $('presets').innerHTML=P.map(([n,a,b])=>`<button type="button" class="mini" data-a="${a}" data-b="${b}">${n} ${a}–${b}</button>`).join('');
+let f=null; // 目前編輯中的班
+const pressed=(el,on)=>el.setAttribute('aria-pressed',String(!!on));
+const drawForm=()=>{
+  const act=emps.filter(e=>e.active||e.id===f.emp);
+  $('f-emps').innerHTML=act.map(e=>`<button type="button" class="chip" data-emp="${e.id}" aria-pressed="${e.id===f.emp}" style="--c:${colorOf(e.id)}"><i class="dot"></i>${esc(e.name)}</button>`).join('');
+  $('f-days-box').hidden=!!f.id;$('f-date-box').hidden=!f.id;
+  if(!f.id)$('f-days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=addD(weekStart,i),k=ymd(d);return `<button type="button" class="chip" data-day="${k}" aria-pressed="${f.days.has(k)}">${WD[d.getDay()]}<small>${isClosed(d)?'店休':mdd(d)}</small></button>`}).join('');
+  const ref=f.id?parseD($('f-date').value||f.date):parseD([...f.days][0]||ymd(weekStart));
+  const T=[...SHIFTS,['全天',...fullDay(ref)]];
+  const cur=T.find(([,a,b])=>a===$('f-start').value&&b===$('f-end').value);
+  $('f-types').innerHTML=T.map(([n,a,b])=>`<button type="button" class="chip" data-a="${a}" data-b="${b}" aria-pressed="${cur&&cur[0]===n}">${n}<small>${a}–${b}</small></button>`).join('')+
+    `<button type="button" class="chip" data-custom aria-pressed="${!cur}">自訂<small>自己填時間</small></button>`;
+  const B=BREAKS.some(([v])=>v===f.brk)?BREAKS:[...BREAKS,[f.brk,f.brk+' 分鐘']];
+  $('f-brk').innerHTML=B.map(([v,t])=>`<button type="button" class="chip" data-brk="${v}" aria-pressed="${v===f.brk}">${t}</button>`).join('');
+  check();
 };
-$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('s-start').value=b.dataset.a;$('s-end').value=b.dataset.b;checkShift()});
+const rowsFromForm=()=>{
+  const base={employee_id:f.emp,start_time:$('f-start').value,end_time:$('f-end').value,break_minutes:f.brk,note:$('f-note').value.trim()};
+  const dates=f.id?[$('f-date').value]:[...f.days].sort();
+  return dates.filter(Boolean).map(work_date=>({...base,id:f.id,work_date}));
+};
+const check=()=>{
+  const el=$('f-sum'),rows=rowsFromForm(),s=rows[0];let msg='',bad=true;
+  if(!f.emp)msg='請選誰上班。';
+  else if(!rows.length)msg=f.id?'請選日期。':'請選要排哪幾天。';
+  else if(!s.start_time||!s.end_time)msg='請填上下班時間。';
+  else if(mins(s.end_time)<=mins(s.start_time))msg='下班時間要比上班時間晚。';
+  else if(hrsOf(s)<=0)msg='扣掉休息時間後沒有工時了。';
+  else{
+    const c=rows.map(r=>[r,clash(weekShifts,r)]).find(([,o])=>o);
+    if(c&&parseD(c[0].work_date)>=weekStart&&parseD(c[0].work_date)<=addD(weekStart,6))msg=`${nameOf(f.emp)} 在${wday(parseD(c[0].work_date))}已經有 ${hm(c[1].start_time)}–${hm(c[1].end_time)} 的班，時間重疊了。`;
+    else{bad=false;const h=hrsOf(s);msg=`${nameOf(f.emp)}・${s.start_time}–${s.end_time}・${rows.length>1?`${rows.length} 天，每天 ${fmtH(h)} 小時，共 ${fmtH(h*rows.length)} 小時`:`${fmtH(h)} 小時`}`}
+  }
+  el.textContent=msg;el.className='sum'+(bad?' bad':'');$('f-save').disabled=bad;
+  return !bad;
+};
 const openShift=(s,date)=>{
-  const act=emps.filter(e=>e.active||(s&&e.id===s.employee_id));
-  if(!act.length){alert('請先到「員工」分頁新增員工。');return}
-  editing=s||null;
-  $('dlg-title').textContent=s?'修改這個班':'排班';
-  $('s-emp').innerHTML=act.map(e=>`<option value="${e.id}">${esc(e.name)}（時薪 ${e.hourly_wage}）</option>`).join('');
-  $('s-emp').value=s?s.employee_id:act[0].id;
-  $('s-date').value=s?s.work_date:date;
-  $('s-start').value=s?hm(s.start_time):'';$('s-end').value=s?hm(s.end_time):'';
-  $('s-break').value=s?s.break_minutes:0;$('s-note').value=s?s.note:'';
-  $('s-del').hidden=!s;presets();
-  if(!s){const b=$('presets').querySelector('button');$('s-start').value=b.dataset.a;$('s-end').value=b.dataset.b}
-  checkShift();$('dlg').showModal();
+  if(!s&&!emps.some(e=>e.active)){showTab('emp');openEmp(null);return}
+  const lastEmp=sessionStorage.getItem('lm-last-emp');
+  f=s?{id:s.id,emp:s.employee_id,date:s.work_date,brk:s.break_minutes||0}
+     :{id:null,emp:emps.some(e=>e.active&&e.id===lastEmp)?lastEmp:(emps.find(e=>e.active)||{}).id,days:new Set([date]),brk:0};
+  $('f-title').textContent=s?'修改這個班':`排班・${wday(parseD(date))} ${mdd(parseD(date))}`;
+  $('f-date').value=s?s.work_date:'';
+  const [a,b]=s?[hm(s.start_time),hm(s.end_time)]:SHIFTS[0].slice(1);
+  $('f-start').value=a;$('f-end').value=b;$('f-note').value=s?s.note:'';
+  $('f-del').hidden=!s;
+  drawForm();$('dlg').showModal();
 };
-const formShift=()=>({id:editing&&editing.id,employee_id:$('s-emp').value,work_date:$('s-date').value,start_time:$('s-start').value,end_time:$('s-end').value,break_minutes:Math.max(0,parseInt($('s-break').value||'0',10)||0),note:$('s-note').value.trim()});
-const checkShift=()=>{
-  const s=formShift();let w='';
-  if(!s.work_date||!s.start_time||!s.end_time)w='請填日期和上下班時間。';
-  else if(mins(s.end_time)<=mins(s.start_time))w='下班時間要晚於上班時間。';
-  else if(hrsOf(s)<=0)w='扣掉休息後沒有工時了。';
-  else{const same=weekShifts.filter(o=>o.work_date===s.work_date);if(overlaps(same,s))w='注意：這個人在這天的時間跟另一個班重疊了。';
-    else w=`共 ${fmtH(hrsOf(s))} 小時`}
-  $('s-warn').textContent=w;$('s-warn').style.color=/^共/.test(w)?'var(--mute)':'';
-  return !/^(請填|下班|扣掉)/.test(w);
-};
-for(const id of ['s-emp','s-date','s-start','s-end','s-break'])$(id).addEventListener('input',()=>{if(id==='s-date')presets();checkShift()});
-$('s-cancel').addEventListener('click',()=>$('dlg').close());
+$('f-emps').addEventListener('click',e=>{const b=e.target.closest('[data-emp]');if(!b)return;f.emp=b.dataset.emp;drawForm()});
+$('f-days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const k=b.dataset.day;f.days.has(k)?f.days.delete(k):f.days.add(k);drawForm()});
+$('f-types').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if('custom' in b.dataset){$('f-start').focus();return}
+  $('f-start').value=b.dataset.a;$('f-end').value=b.dataset.b;drawForm()});
+$('f-brk').addEventListener('click',e=>{const b=e.target.closest('[data-brk]');if(!b)return;f.brk=+b.dataset.brk;drawForm()});
+for(const id of ['f-start','f-end','f-date'])$(id).addEventListener('change',drawForm);
+for(const id of ['f-start','f-end','f-note','f-date'])$(id).addEventListener('input',check);
 $('shift-form').addEventListener('submit',async e=>{
-  e.preventDefault();if(!checkShift())return;
-  const s=formShift(),emp=empById(s.employee_id);delete s.id;
-  $('s-save').disabled=true;
-  const q=editing?sb.from('shifts').update(s).eq('id',editing.id):sb.from('shifts').insert({...s,hourly_wage:emp.hourly_wage});
-  const {error}=await q;$('s-save').disabled=false;
-  if(error){$('s-warn').textContent='儲存失敗：'+error.message;return}
+  e.preventDefault();if(!check())return;
+  const rows=rowsFromForm(),emp=empById(f.emp);$('f-save').disabled=true;
+  let error;
+  if(f.id){const {id,...r}=rows[0];({error}=await sb.from('shifts').update(r).eq('id',f.id))}
+  else({error}=await sb.from('shifts').insert(rows.map(({id,...r})=>({...r,hourly_wage:emp.hourly_wage}))));
+  $('f-save').disabled=false;
+  if(error){$('f-sum').textContent='儲存失敗：'+error.message;$('f-sum').className='sum bad';return}
+  sessionStorage.setItem('lm-last-emp',f.emp);
   $('dlg').close();
-  const d=parseD(s.work_date);if(d<weekStart||d>addD(weekStart,6))weekStart=mondayOf(d);
-  loadWeek();
+  const d=parseD(rows[0].work_date);if(d<weekStart||d>addD(weekStart,6))weekStart=mondayOf(d);
+  await loadWeek();toast(f.id?'已修改':`已排好 ${rows.length} 個班`);
 });
-$('s-del').addEventListener('click',async()=>{
-  if(!editing||!confirm('確定要刪除這個班嗎？'))return;
-  const {error}=await sb.from('shifts').delete().eq('id',editing.id);
-  if(error){$('s-warn').textContent='刪除失敗：'+error.message;return}
-  $('dlg').close();loadWeek();
+$('f-del').addEventListener('click',async()=>{
+  if(!f||!f.id||!confirm('確定要刪除這個班嗎？'))return;
+  const {error}=await sb.from('shifts').delete().eq('id',f.id);
+  if(error)return toast('刪除失敗：'+error.message,true);
+  $('dlg').close();await loadWeek();toast('已刪除');
 });
 
 /* ---------- 薪資 ---------- */
-const monthRange=v=>{const [y,m]=v.split('-').map(Number);return[new Date(y,m-1,1),new Date(y,m,0)]};
 const loadPay=async()=>{
-  const v=$('pay-month').value;if(!v)return;
-  const [a,b]=monthRange(v),name=$('pay-name').value.trim();
+  const a=payMonth,b=new Date(a.getFullYear(),a.getMonth()+1,0);
+  $('pm-label').textContent=`${a.getFullYear()} 年 ${a.getMonth()+1} 月`;
   const {data,error}=await sb.from('shifts').select('*').gte('work_date',ymd(a)).lte('work_date',ymd(b)).order('work_date').order('start_time');
-  if(error){$('pay-out').innerHTML=`<p class="msg bad">讀取失敗：${esc(error.message)}</p>`;return}
-  const mlabel=`${a.getFullYear()} 年 ${a.getMonth()+1} 月`;
-  if(name){
-    const e=emps.find(x=>x.name===name)||emps.find(x=>x.name.includes(name));
-    if(!e){$('pay-out').innerHTML=`<p class="msg bad">找不到「${esc(name)}」，請確認名字。</p>`;return}
-    const list=data.filter(s=>s.employee_id===e.id),H=list.reduce((t,s)=>t+hrsOf(s),0),P=list.reduce((t,s)=>t+hrsOf(s)*s.hourly_wage,0);
-    $('pay-out').innerHTML=`<h3 style="font-size:22px;margin:18px 0 0">${esc(e.name)}・${mlabel}</h3>
-<div class="big3"><div><span>上班天數</span><b>${new Set(list.map(s=>s.work_date)).size} 天</b></div><div><span>總工時</span><b>${fmtH(H)} 小時</b></div><div><span>應發薪資</span><b>${nt(P)}</b></div></div>
-${list.length?`<div class="scroll"><table class="t"><thead><tr><th>日期</th><th>時間</th><th class="n">休息</th><th class="n">工時</th><th class="n">時薪</th><th class="n">金額</th></tr></thead><tbody>${list.map(s=>`<tr><td>${md(parseD(s.work_date))}</td><td>${hm(s.start_time)}–${hm(s.end_time)}${s.note?` <small>${esc(s.note)}</small>`:''}</td><td class="n">${s.break_minutes?s.break_minutes+' 分':''}</td><td class="n">${fmtH(hrsOf(s))}</td><td class="n">${s.hourly_wage}</td><td class="n">${nt(hrsOf(s)*s.hourly_wage)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">合計</td><td class="n">${fmtH(H)}</td><td></td><td class="n">${nt(P)}</td></tr></tfoot></table></div>`:'<p>這個月沒有排班紀錄。</p>'}
-<div class="row no-print" style="margin-top:12px"><button class="btn" type="button" id="pay-copy">複製薪資明細</button><button class="btn" type="button" onclick="print()">列印</button></div><p class="msg" id="pay-msg" role="status"></p>`;
-    $('pay-copy').onclick=async()=>{
-      const t=[`【薪資明細】${e.name} ${mlabel}`,...list.map(s=>`${md(parseD(s.work_date))} ${hm(s.start_time)}-${hm(s.end_time)} ${fmtH(hrsOf(s))}h`),`總工時 ${fmtH(H)} 小時，應發 ${nt(P)}`].join('\n');
-      try{await navigator.clipboard.writeText(t);say($('pay-msg'),'已複製。',true)}catch(x){say($('pay-msg'),'無法自動複製，請改用列印。')}
-    };
-    return;
-  }
-  const rows=emps.map(e=>{const l=data.filter(s=>s.employee_id===e.id);return{e,n:new Set(l.map(s=>s.work_date)).size,h:l.reduce((t,s)=>t+hrsOf(s),0),p:l.reduce((t,s)=>t+hrsOf(s)*s.hourly_wage,0)}}).filter(r=>r.n||r.e.active);
-  const TH=rows.reduce((t,r)=>t+r.h,0),TP=rows.reduce((t,r)=>t+r.p,0);
-  $('pay-out').innerHTML=`<h3 style="font-size:22px;margin:18px 0 0">全部員工・${mlabel}</h3>
-<div class="big3"><div><span>員工人數</span><b>${rows.filter(r=>r.n).length} 人</b></div><div><span>總工時</span><b>${fmtH(TH)} 小時</b></div><div><span>薪資總額</span><b>${nt(TP)}</b></div></div>
-${rows.length?`<div class="scroll"><table class="t"><thead><tr><th>員工</th><th class="n">天數</th><th class="n">工時</th><th class="n">目前時薪</th><th class="n">應發薪資</th></tr></thead><tbody>${rows.map(r=>`<tr class="click" data-name="${esc(r.e.name)}" tabindex="0"><td><span class="dot" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${colorOf(r.e.id)};margin-right:6px"></span>${esc(r.e.name)}${r.e.active?'':' <small>（離職）</small>'}</td><td class="n">${r.n}</td><td class="n">${fmtH(r.h)}</td><td class="n">${r.e.hourly_wage}</td><td class="n">${nt(r.p)}</td></tr>`).join('')}</tbody><tfoot><tr><td>合計</td><td></td><td class="n">${fmtH(TH)}</td><td></td><td class="n">${nt(TP)}</td></tr></tfoot></table></div><p class="note">點一個人可以看他每天的工時。</p>`:'<p>還沒有員工，請先到「員工」分頁新增。</p>'}`;
+  if(error)return toast('讀取失敗：'+error.message,true);
+  payShifts=data;drawPay();
 };
-$('pay-out').addEventListener('click',e=>{const r=e.target.closest('tr.click');if(r){$('pay-name').value=r.dataset.name;loadPay()}});
-$('pay-out').addEventListener('keydown',e=>{const r=e.target.closest('tr.click');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('pay-name').value=r.dataset.name;loadPay()}});
-$('pay-month').addEventListener('change',loadPay);
-$('pay-name').addEventListener('change',loadPay);
-$('pay-name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadPay()}});
-$('pay-all').addEventListener('click',()=>{$('pay-name').value='';loadPay()});
+const sumOf=list=>({n:new Set(list.map(s=>s.work_date)).size,h:list.reduce((t,s)=>t+hrsOf(s),0),p:list.reduce((t,s)=>t+hrsOf(s)*s.hourly_wage,0)});
+const drawPay=()=>{
+  $('pay-list').hidden=!!payEmp;$('pay-one').hidden=!payEmp;
+  if(payEmp)return drawPayOne();
+  const q=$('pay-q').value.trim();
+  const rows=emps.map(e=>({e,...sumOf(payShifts.filter(s=>s.employee_id===e.id))})).filter(r=>r.n||r.e.active);
+  const T=sumOf(payShifts);
+  $('pay-tot').innerHTML=`<div><span>這個月總工時</span><b>${fmtH(T.h)} 小時</b></div><div><span>薪資總額</span><b>${nt(T.p)}</b></div>`;
+  const shown=rows.filter(r=>!q||r.e.name.includes(q));
+  $('pay-rows').innerHTML=shown.length?shown.map(r=>`<button type="button" class="r" data-emp="${r.e.id}" style="--c:${colorOf(r.e.id)}"><i class="dot"></i><span class="nm">${esc(r.e.name)}${r.e.active?'':'（離職）'}<small>${r.n} 天・${fmtH(r.h)} 小時</small></span><span class="v"><b>${nt(r.p)}</b></span><span class="chev" aria-hidden="true">›</span></button>`).join('')
+    :`<p class="muted" style="margin:10px 0 0">${q?`找不到「${esc(q)}」。`:'還沒有員工。'}</p>`;
+};
+const drawPayOne=()=>{
+  const e=empById(payEmp),list=payShifts.filter(s=>s.employee_id===payEmp),S=sumOf(list);
+  $('po-dot').style.setProperty('--c',colorOf(e.id));
+  $('po-name').textContent=`${e.name}・${payMonth.getMonth()+1} 月`;
+  $('po-stats').innerHTML=`<div><span>上班</span><b>${S.n} 天</b></div><div><span>總工時</span><b>${fmtH(S.h)} 小時</b></div><div><span>應發薪資</span><b>${nt(S.p)}</b></div>`;
+  $('po-rows').innerHTML=list.length?list.map(s=>{const d=parseD(s.work_date);return `<div class="r"><span class="nm">${wday(d)} ${mdd(d)}<small>${hm(s.start_time)}–${hm(s.end_time)}${s.break_minutes?`・休息 ${s.break_minutes} 分`:''}${s.note?`・${esc(s.note)}`:''}</small></span><span class="v"><b>${fmtH(hrsOf(s))} 小時</b><small>${nt(hrsOf(s)*s.hourly_wage)}（時薪 ${s.hourly_wage}）</small></span></div>`}).join('')
+    :'<p class="muted" style="margin:0">這個月沒有排班紀錄。</p>';
+  $('po-total').innerHTML=`<span>合計 ${fmtH(S.h)} 小時</span><span>${nt(S.p)}</span>`;
+};
+$('pay-rows').addEventListener('click',e=>{const b=e.target.closest('[data-emp]');if(b){payEmp=b.dataset.emp;drawPay();scrollTo({top:0})}});
+$('pay-back').addEventListener('click',()=>{payEmp=null;drawPay()});
+$('pay-q').addEventListener('input',drawPay);
+$('pay-q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const b=$('pay-rows').querySelectorAll('[data-emp]');if(b.length===1)b[0].click()});
+$('pm-prev').addEventListener('click',()=>{payMonth=new Date(payMonth.getFullYear(),payMonth.getMonth()-1,1);loadPay()});
+$('pm-next').addEventListener('click',()=>{payMonth=new Date(payMonth.getFullYear(),payMonth.getMonth()+1,1);loadPay()});
+$('po-copy').addEventListener('click',async()=>{
+  const e=empById(payEmp),list=payShifts.filter(s=>s.employee_id===payEmp),S=sumOf(list);
+  const t=[`【薪資明細】${e.name} ${payMonth.getFullYear()} 年 ${payMonth.getMonth()+1} 月`,...list.map(s=>`${mdd(parseD(s.work_date))}（${WD[parseD(s.work_date).getDay()]}） ${hm(s.start_time)}-${hm(s.end_time)} ${fmtH(hrsOf(s))} 小時`),`共 ${S.n} 天、${fmtH(S.h)} 小時，應發 ${nt(S.p)}`].join('\n');
+  const ok=await copyText(t);toast(ok?'已複製，可以貼到 LINE 傳給員工':'無法自動複製，請改用列印',!ok);
+});
 
 /* ---------- 員工 ---------- */
+const empRow=e=>`<button type="button" class="r" data-edit="${e.id}" style="--c:${colorOf(e.id)}"><i class="dot"></i><span class="nm">${esc(e.name)}<small>時薪 ${e.hourly_wage} 元</small></span><span class="muted small">修改</span><span class="chev" aria-hidden="true">›</span></button>`;
 const drawEmps=()=>{
-  $('emp-list').innerHTML=emps.length?emps.map(e=>`<div class="emp" data-id="${e.id}"><input type="text" value="${esc(e.name)}" aria-label="名字" data-f="name"><input type="number" min="0" step="1" inputmode="numeric" value="${e.hourly_wage}" aria-label="時薪" data-f="hourly_wage"><label class="ck"><input type="checkbox" data-f="active"${e.active?' checked':''}>在職</label><button class="mini" type="button" data-save>儲存</button></div>`).join(''):'<p>還沒有員工。</p>';
+  const on=emps.filter(e=>e.active),off=emps.filter(e=>!e.active);
+  $('emp-on').innerHTML=on.length?on.map(empRow).join(''):'<p class="muted" style="margin:0">還沒有員工，按上面的「＋ 新增員工」。</p>';
+  $('emp-off').innerHTML=off.map(empRow).join('');$('emp-off-box').hidden=!off.length;
 };
-$('emp-list').addEventListener('click',async e=>{
-  const b=e.target.closest('[data-save]');if(!b)return;
-  const r=b.closest('.emp'),name=r.querySelector('[data-f=name]').value.trim(),w=parseInt(r.querySelector('[data-f=hourly_wage]').value,10);
-  if(!name)return say($('emp-msg'),'名字不能空白。');
-  if(!(w>=0))return say($('emp-msg'),'時薪要填數字。');
-  if(emps.some(x=>x.id!==r.dataset.id&&x.name===name))return say($('emp-msg'),'已經有同名的員工，請加上姓氏或代號區分。');
-  const {error}=await sb.from('employees').update({name,hourly_wage:w,active:r.querySelector('[data-f=active]').checked}).eq('id',r.dataset.id);
-  if(error)return say($('emp-msg'),'儲存失敗：'+error.message);
-  say($('emp-msg'),`已儲存「${name}」。`,true);await loadEmps();drawWeek();
-});
-$('emp-add').addEventListener('submit',async e=>{
-  e.preventDefault();const name=$('new-name').value.trim(),w=parseInt($('new-wage').value,10);
-  if(!name)return say($('emp-msg'),'請輸入名字。');
-  if(!(w>=0))return say($('emp-msg'),'時薪要填數字。');
-  if(emps.some(x=>x.name===name))return say($('emp-msg'),'已經有同名的員工，請加上姓氏或代號區分。');
-  const {error}=await sb.from('employees').insert({name,hourly_wage:w});
-  if(error)return say($('emp-msg'),'新增失敗：'+error.message);
-  $('new-name').value='';say($('emp-msg'),`已新增「${name}」。`,true);loadEmps();
+let editEmp=null;
+const openEmp=e=>{
+  editEmp=e||null;
+  $('e-title').textContent=e?'修改員工資料':'新增員工';
+  $('e-name').value=e?e.name:'';$('e-wage').value=e?e.hourly_wage:196;
+  $('e-active').checked=e?e.active:true;$('e-active-box').hidden=!e;
+  $('e-hint').textContent=e?'改時薪只影響之後新排的班，已經排好的班維持原本的時薪。':'2026 年基本工資時薪是 196 元，請依實際約定填寫。';
+  $('e-err').hidden=true;$('edlg').showModal();if(!e)$('e-name').focus();
+};
+$('emp-new').addEventListener('click',()=>openEmp(null));
+for(const id of ['emp-on','emp-off'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openEmp(empById(b.dataset.edit))});
+$('emp-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('e-name').value.trim(),w=Number($('e-wage').value),err=t=>{$('e-err').textContent=t;$('e-err').hidden=false};
+  if(!name)return err('請輸入名字。');
+  if(!Number.isInteger(w)||w<0)return err('時薪請填整數。');
+  if(emps.some(x=>x.name===name&&(!editEmp||x.id!==editEmp.id)))return err('已經有同名的員工，請加上姓氏或代號區分。');
+  $('e-save').disabled=true;
+  const row={name,hourly_wage:w};if(editEmp)row.active=$('e-active').checked;
+  const {error}=editEmp?await sb.from('employees').update(row).eq('id',editEmp.id):await sb.from('employees').insert(row);
+  $('e-save').disabled=false;
+  if(error)return err('儲存失敗：'+error.message);
+  $('edlg').close();await loadEmps();drawWeek();toast(editEmp?`已更新「${name}」`:`已新增「${name}」，可以開始排班了`);
 });
 
 /* ---------- 登入 ---------- */
 const enter=async()=>{
   $('login-box').hidden=true;$('app').hidden=false;
-  const now=new Date();$('pay-month').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
-  try{await Promise.all([loadEmps(),loadStore()]);await loadWeek()}catch(e){say($('wk-msg'),'讀取資料失敗，請重新整理。')}
+  try{await Promise.all([loadEmps(),loadStore()]);await loadWeek()}catch(e){toast('讀取資料失敗，請重新整理。',true)}
 };
 $('login-form').addEventListener('submit',async e=>{
   e.preventDefault();let acct=$('acct').value.trim();const pw=$('pw').value;
-  if(!acct||!pw)return say($('login-msg'),'請輸入帳號和密碼。');
+  if(!acct||!pw){$('login-msg').textContent='請輸入帳號和密碼。';return}
   if(!acct.includes('@'))acct+=DOMAIN;
   $('login-btn').disabled=true;
   const {error}=await sb.auth.signInWithPassword({email:acct.toLowerCase(),password:pw});
   $('login-btn').disabled=false;
-  if(error)return say($('login-msg'),'帳號或密碼不對，請再試一次。');
+  if(error){$('login-msg').textContent='帳號或密碼不對，請再試一次。';return}
   const {data:ok}=await sb.rpc('is_site_admin');
-  if(!ok){await sb.auth.signOut();return say($('login-msg'),'這個帳號沒有管理權限。')}
+  if(!ok){await sb.auth.signOut();$('login-msg').textContent='這個帳號沒有管理權限。';return}
   $('pw').value='';enter();
 });
 const boot=async()=>{
