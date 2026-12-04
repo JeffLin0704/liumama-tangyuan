@@ -281,8 +281,8 @@ $('wk-text').addEventListener('click',async()=>{
 /* ---------- 排班視窗 ---------- */
 const presets=()=>{
   const d=$('s-date').value?parseD($('s-date').value):new Date(),h=storeHours&&storeHours[d.getDay()];
-  const o=h&&!h.closed?h.open:'10:00',c=h&&!h.closed?h.close:'20:00',mid=`${pad(Math.floor((mins(o)+mins(c))/120))}:00`;
-  const P=[['全天',o,c],['早班',o,mid],['晚班',mid,c]];
+  const o=h&&!h.closed?h.open:'10:00',c=h&&!h.closed?h.close:'20:00';
+  const P=[['全天',o,c],['早班','10:00','14:00'],['晚班','16:00','20:00']];
   $('presets').innerHTML=P.map(([n,a,b])=>`<button type="button" class="mini" data-a="${a}" data-b="${b}">${n} ${a}–${b}</button>`).join('');
 };
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('s-start').value=b.dataset.a;$('s-end').value=b.dataset.b;checkShift()});
