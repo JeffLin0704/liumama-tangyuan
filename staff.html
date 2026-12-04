@@ -423,7 +423,7 @@ const drawForm=()=>{
   $('f-days-box').hidden=!!f.id;$('f-date-box').hidden=!f.id;
   if(!f.id)$('f-days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=addD(weekStart,i),k=ymd(d);return `<button type="button" class="chip" data-day="${k}" aria-pressed="${f.days.has(k)}">${WD[d.getDay()]}<small>${isClosed(d)?'店休':mdd(d)}</small></button>`}).join('');
   const ref=f.id?parseD($('f-date').value||f.date):parseD([...f.days][0]||ymd(weekStart));
-  const T=[...SHIFTS,['全天',...fullDay(ref)]];
+  const T=[...SHIFTS,['全天',...fullDay(ref)],['全天班(2)','11:00','20:00']];
   const cur=T.find(([,a,b])=>a===$('f-start').value&&b===$('f-end').value);
   $('f-types').innerHTML=T.map(([n,a,b])=>`<button type="button" class="chip" data-a="${a}" data-b="${b}" aria-pressed="${cur&&cur[0]===n}">${n}<small>${a}–${b}</small></button>`).join('')+
     `<button type="button" class="chip" data-custom aria-pressed="${!cur}">自訂<small>自己填時間</small></button>`;
