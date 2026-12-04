@@ -254,14 +254,15 @@ dialog h2{font:900 22px/1.3 "Noto Serif TC",serif;margin:0}
     <div id="f-date-box" hidden>
       <label class="f" for="f-date">日期</label><input type="date" id="f-date">
     </div>
-    <p class="ask">哪個班？</p>
+    <p class="ask">哪個班？ <small>可以複選，例如晚班＋打烊班</small></p>
     <div class="chips" id="f-types"></div>
-    <div class="g2" style="margin-top:10px">
+    <p class="sum" id="f-blocks" hidden></p>
+    <div class="g2" id="f-times" style="margin-top:10px">
       <div><label for="f-start">上班</label><input type="time" id="f-start" step="900"></div>
       <div><label for="f-end">下班</label><input type="time" id="f-end" step="900"></div>
     </div>
-    <p class="ask">休息時間 <small>不算工時</small></p>
-    <div class="chips" id="f-brk"></div>
+    <div id="f-brk-box"><p class="ask">休息時間 <small>不算工時</small></p>
+    <div class="chips" id="f-brk"></div></div>
     <label class="f" for="f-note">備註 <small class="muted" style="font-weight:400">可不填</small></label>
     <input type="text" id="f-note" placeholder="例如：負責包湯圓">
     <p class="sum" id="f-sum" role="status"></p>
@@ -415,38 +416,53 @@ $('wk-text').addEventListener('click',async()=>{
 });
 
 /* ---------- 排班視窗 ---------- */
+/* 班別可以複選：接在一起的會合成一個班（晚班＋打烊班＝17:00–21:00），分開的會變成兩個班 */
 let f=null; // 目前編輯中的班
-const pressed=(el,on)=>el.setAttribute('aria-pressed',String(!!on));
+const presetsFor=d=>[...SHIFTS,['全天',...fullDay(d)],['全天班(2)','11:00','20:00']];
+const refDay=()=>f.id?parseD($('f-date').value||f.date):parseD([...f.days].sort()[0]||ymd(weekStart));
+const blocks=()=>{
+  if(!f.types.length){const a=$('f-start').value,b=$('f-end').value;return a&&b?[[a,b]]:[]}
+  const T=presetsFor(refDay()),R=T.filter(([n])=>f.types.includes(n)).map(([,a,b])=>[mins(a),mins(b)]).sort((x,y)=>x[0]-y[0]),out=[];
+  for(const r of R){const l=out[out.length-1];if(l&&r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else out.push([...r])}
+  const t=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+  return out.map(([a,b])=>[t(a),t(b)]);
+};
 const drawForm=()=>{
   const act=emps.filter(e=>e.active||e.id===f.emp);
   $('f-emps').innerHTML=act.map(e=>`<button type="button" class="chip" data-emp="${e.id}" aria-pressed="${e.id===f.emp}" style="--c:${colorOf(e.id)}"><i class="dot"></i>${esc(e.name)}</button>`).join('');
   $('f-days-box').hidden=!!f.id;$('f-date-box').hidden=!f.id;
   if(!f.id)$('f-days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=addD(weekStart,i),k=ymd(d);return `<button type="button" class="chip" data-day="${k}" aria-pressed="${f.days.has(k)}">${WD[d.getDay()]}<small>${isClosed(d)?'店休':mdd(d)}</small></button>`}).join('');
-  const ref=f.id?parseD($('f-date').value||f.date):parseD([...f.days][0]||ymd(weekStart));
-  const T=[...SHIFTS,['全天',...fullDay(ref)],['全天班(2)','11:00','20:00']];
-  const cur=T.find(([,a,b])=>a===$('f-start').value&&b===$('f-end').value);
-  $('f-types').innerHTML=T.map(([n,a,b])=>`<button type="button" class="chip" data-a="${a}" data-b="${b}" aria-pressed="${cur&&cur[0]===n}">${n}<small>${a}–${b}</small></button>`).join('')+
-    `<button type="button" class="chip" data-custom aria-pressed="${!cur}">自訂<small>自己填時間</small></button>`;
-  const B=BREAKS.some(([v])=>v===f.brk)?BREAKS:[...BREAKS,[f.brk,f.brk+' 分鐘']];
-  $('f-brk').innerHTML=B.map(([v,t])=>`<button type="button" class="chip" data-brk="${v}" aria-pressed="${v===f.brk}">${t}</button>`).join('');
+  $('f-types').innerHTML=presetsFor(refDay()).map(([n,a,b])=>`<button type="button" class="chip" data-type="${n}" aria-pressed="${f.types.includes(n)}">${n}<small>${a}–${b}</small></button>`).join('')+
+    `<button type="button" class="chip" data-custom aria-pressed="${!f.types.length}">自訂<small>自己填時間</small></button>`;
+  const B=blocks();
+  if(f.types.length&&B.length===1){$('f-start').value=B[0][0];$('f-end').value=B[0][1]}
+  $('f-times').hidden=B.length>1;
+  $('f-blocks').hidden=B.length<2;
+  $('f-blocks').textContent=`分成 ${B.length} 段：${B.map(([a,b])=>`${a}–${b}`).join('、')}（中間的空檔不算工時）`;
+  $('f-brk-box').hidden=B.length>1;if(B.length>1)f.brk=0;
+  const BR=BREAKS.some(([v])=>v===f.brk)?BREAKS:[...BREAKS,[f.brk,f.brk+' 分鐘']];
+  $('f-brk').innerHTML=BR.map(([v,t])=>`<button type="button" class="chip" data-brk="${v}" aria-pressed="${v===f.brk}">${t}</button>`).join('');
   check();
 };
 const rowsFromForm=()=>{
-  const base={employee_id:f.emp,start_time:$('f-start').value,end_time:$('f-end').value,break_minutes:f.brk,note:$('f-note').value.trim()};
-  const dates=f.id?[$('f-date').value]:[...f.days].sort();
-  return dates.filter(Boolean).map(work_date=>({...base,id:f.id,work_date}));
+  const B=blocks(),note=$('f-note').value.trim(),dates=(f.id?[$('f-date').value]:[...f.days].sort()).filter(Boolean);
+  return dates.flatMap(work_date=>B.map(([a,b])=>({id:f.id,employee_id:f.emp,work_date,start_time:a,end_time:b,break_minutes:B.length>1?0:f.brk,note})));
 };
 const check=()=>{
-  const el=$('f-sum'),rows=rowsFromForm(),s=rows[0];let msg='',bad=true;
+  const el=$('f-sum'),B=blocks(),rows=rowsFromForm(),days=f.id?1:f.days.size;let msg='',bad=true;
+  const dayRows=rows.slice(0,B.length),h=dayRows.reduce((t,r)=>t+hrsOf(r),0),L=dayRows.reduce((t,r)=>t+split(r).late,0);
   if(!f.emp)msg='請選誰上班。';
-  else if(!rows.length)msg=f.id?'請選日期。':'請選要排哪幾天。';
-  else if(!s.start_time||!s.end_time)msg='請填上下班時間。';
-  else if(mins(s.end_time)<=mins(s.start_time))msg='下班時間要比上班時間晚。';
-  else if(hrsOf(s)<=0)msg='扣掉休息時間後沒有工時了。';
+  else if(!days||(f.id&&!$('f-date').value))msg=f.id?'請選日期。':'請選要排哪幾天。';
+  else if(!B.length)msg=f.types.length?'請選班別。':'請填上下班時間，或選一個班別。';
+  else if(f.id&&B.length>1)msg='修改時只能是一段連續的時間。要分兩段，請另外再排一個班。';
+  else if(B.some(([a,b])=>mins(b)<=mins(a)))msg='下班時間要比上班時間晚。';
+  else if(h<=0)msg='扣掉休息時間後沒有工時了。';
   else{
     const c=rows.map(r=>[r,clash(weekShifts,r)]).find(([,o])=>o);
-    if(c&&parseD(c[0].work_date)>=weekStart&&parseD(c[0].work_date)<=addD(weekStart,6))msg=`${nameOf(f.emp)} 在${wday(parseD(c[0].work_date))}已經有 ${hm(c[1].start_time)}–${hm(c[1].end_time)} 的班，時間重疊了。`;
-    else{bad=false;const h=hrsOf(s),L=split(s).late;msg=`${nameOf(f.emp)}・${s.start_time}–${s.end_time}・${rows.length>1?`${rows.length} 天，每天 ${fmtH(h)} 小時，共 ${fmtH(h*rows.length)} 小時`:`${fmtH(h)} 小時`}`+(L?`\n其中 ${LATE.from}–${LATE.to} 這段 ${fmtH(L/60)} 小時，以時薪 ${f.id?lateWage(weekShifts.find(x=>x.id===f.id)||{}):LATE.wage} 計算`:'')}
+    if(c)msg=`${nameOf(f.emp)} 在${wday(parseD(c[0].work_date))}已經有 ${hm(c[1].start_time)}–${hm(c[1].end_time)} 的班，時間重疊了。`;
+    else{bad=false;
+      const lw=f.id?lateWage(weekShifts.find(x=>x.id===f.id)||{}):LATE.wage;
+      msg=`${nameOf(f.emp)}・${B.map(([a,b])=>`${a}–${b}`).join('、')}・${days>1?`${days} 天，每天 ${fmtH(h)} 小時，共 ${fmtH(h*days)} 小時`:`${fmtH(h)} 小時`}`+(L?`\n其中 ${LATE.from}–${LATE.to} 這段 ${fmtH(L/60)} 小時，以時薪 ${lw} 計算`:'')}
   }
   el.textContent=msg;el.className='sum'+(bad?' bad':'');$('f-save').disabled=bad;
   return !bad;
@@ -454,22 +470,23 @@ const check=()=>{
 const openShift=(s,date)=>{
   if(!s&&!emps.some(e=>e.active)){showTab('emp');openEmp(null);return}
   const lastEmp=sessionStorage.getItem('lm-last-emp');
-  f=s?{id:s.id,emp:s.employee_id,date:s.work_date,brk:s.break_minutes||0}
-     :{id:null,emp:emps.some(e=>e.active&&e.id===lastEmp)?lastEmp:(emps.find(e=>e.active)||{}).id,days:new Set([date]),brk:0};
+  f=s?{id:s.id,emp:s.employee_id,date:s.work_date,brk:s.break_minutes||0,types:[]}
+     :{id:null,emp:emps.some(e=>e.active&&e.id===lastEmp)?lastEmp:(emps.find(e=>e.active)||{}).id,days:new Set([date]),brk:0,types:[SHIFTS[0][0]]};
   $('f-title').textContent=s?'修改這個班':`排班・${wday(parseD(date))} ${mdd(parseD(date))}`;
   $('f-date').value=s?s.work_date:'';
-  const [a,b]=s?[hm(s.start_time),hm(s.end_time)]:SHIFTS[0].slice(1);
-  $('f-start').value=a;$('f-end').value=b;$('f-note').value=s?s.note:'';
+  $('f-start').value=s?hm(s.start_time):'';$('f-end').value=s?hm(s.end_time):'';$('f-note').value=s?s.note:'';
+  if(s){const p=presetsFor(parseD(s.work_date)).find(([,a,b])=>a===hm(s.start_time)&&b===hm(s.end_time));if(p)f.types=[p[0]]}
   $('f-del').hidden=!s;
   drawForm();$('dlg').showModal();
 };
 $('f-emps').addEventListener('click',e=>{const b=e.target.closest('[data-emp]');if(!b)return;f.emp=b.dataset.emp;drawForm()});
 $('f-days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const k=b.dataset.day;f.days.has(k)?f.days.delete(k):f.days.add(k);drawForm()});
 $('f-types').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
-  if('custom' in b.dataset){$('f-start').focus();return}
-  $('f-start').value=b.dataset.a;$('f-end').value=b.dataset.b;drawForm()});
+  if('custom' in b.dataset){f.types=[];drawForm();$('f-start').focus();return}
+  const n=b.dataset.type;f.types=f.types.includes(n)?f.types.filter(x=>x!==n):[...f.types,n];drawForm()});
 $('f-brk').addEventListener('click',e=>{const b=e.target.closest('[data-brk]');if(!b)return;f.brk=+b.dataset.brk;drawForm()});
-for(const id of ['f-start','f-end','f-date'])$(id).addEventListener('change',drawForm);
+for(const id of ['f-start','f-end'])$(id).addEventListener('change',()=>{f.types=[];drawForm()});
+$('f-date').addEventListener('change',drawForm);
 for(const id of ['f-start','f-end','f-note','f-date'])$(id).addEventListener('input',check);
 $('shift-form').addEventListener('submit',async e=>{
   e.preventDefault();if(!check())return;
