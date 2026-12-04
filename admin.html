@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>招牌管理｜劉媽媽手工大湯圓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.adm{max-width:960px}
+.panel{background:var(--surf);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}
+.panel h2{font-size:24px;margin:0 0 4px}
+.panel>p{margin:0 0 14px;color:var(--mute)}
+.login{max-width:420px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input[type=text],input[type=password]{width:100%;height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.adm .btn{border-color:var(--red);color:var(--red)}
+.adm .btn.y{background:var(--red);border-color:var(--red);color:var(--on)}
+.adm .btn[disabled]{opacity:.5;cursor:default}
+.slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.prev{display:grid;place-items:center;min-height:170px;background:var(--soft);border-radius:14px;padding:12px;margin:6px 0 4px;overflow:hidden}
+.prev img{max-width:100%;max-height:240px;object-fit:contain;border-radius:8px}
+.prev.logo{background:var(--redd);color:var(--on);min-height:110px}
+.prev.logo img{max-height:60px}
+.prev em{font-style:normal;color:var(--mute);text-align:center}
+.prev.logo em{color:#ffd9d2;font:900 22px "Noto Serif TC",serif}
+.tag{font-size:13px;font-weight:700;color:var(--mute)}
+.file{display:block;width:100%;font:inherit;font-size:15px;margin-top:10px}
+.msg{min-height:1.6em;margin:10px 0 0;font-weight:700}
+.msg.ok{color:#1f7a3a}.msg.bad{color:var(--red)}
+.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.tips{font-size:15px;color:var(--mute);margin:0;padding-left:1.2em}
+[hidden]{display:none!important}
+@media(max-width:700px){.slots{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html">劉媽媽手工大湯圓</a>
+  <div class="links"><a href="index.html">回網站首頁</a></div>
+</div></nav>
+
+<header class="band phead"><div class="wrap">
+  <h1>招牌管理</h1>
+  <p>老闆專用：換網站左上角的招牌，和首頁的大圖。</p>
+</div></header>
+
+<main class="band"><div class="wrap adm">
+  <p id="boot">載入中…</p>
+
+  <section class="panel login" id="login-box" hidden>
+    <h2>登入</h2>
+    <p>請輸入網站管理員給你的帳號和密碼。</p>
+    <form id="login-form" novalidate>
+      <label for="acct">帳號</label>
+      <input type="text" id="acct" autocomplete="username" autocapitalize="off" spellcheck="false">
+      <label for="pw">密碼</label>
+      <input type="password" id="pw" autocomplete="current-password">
+      <div class="row"><button class="btn y" type="submit" id="login-btn">登入</button></div>
+      <p class="msg" id="login-msg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <div class="who"><span>已登入，可以開始換圖。</span><button class="btn" type="button" id="logout">登出</button></div>
+
+    <div class="slots">
+      <section class="panel" data-slot="logo">
+        <h2>招牌（左上角）</h2>
+        <p>每一頁左上角的店名。建議用橫式、背景透明的 PNG，或白底招牌照片。</p>
+        <span class="tag">網站上現在的樣子</span>
+        <div class="prev logo" data-cur></div>
+        <input class="file" type="file" accept="image/png,image/jpeg,image/webp" data-file aria-label="選擇招牌圖片">
+        <div class="row">
+          <button class="btn y" type="button" data-up disabled>上傳並換上</button>
+          <button class="btn" type="button" data-reset>恢復文字店名</button>
+        </div>
+        <p class="msg" data-msg role="status"></p>
+      </section>
+
+      <section class="panel" data-slot="hero">
+        <h2>首頁大圖</h2>
+        <p>首頁右邊的大圖。建議用橫式的招牌或店面照片，會裁成 4:3。</p>
+        <span class="tag">網站上現在的樣子</span>
+        <div class="prev" data-cur></div>
+        <input class="file" type="file" accept="image/png,image/jpeg,image/webp" data-file aria-label="選擇首頁大圖">
+        <div class="row">
+          <button class="btn y" type="button" data-up disabled>上傳並換上</button>
+          <button class="btn" type="button" data-reset>恢復湯圓插畫</button>
+        </div>
+        <p class="msg" data-msg role="status"></p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>修改密碼</h2>
+      <p>第一次登入後，建議換成只有你知道的密碼。</p>
+      <form id="pw-form" novalidate>
+        <label for="pw1">新密碼（至少 8 個字）</label>
+        <input type="password" id="pw1" autocomplete="new-password">
+        <label for="pw2">再輸入一次</label>
+        <input type="password" id="pw2" autocomplete="new-password">
+        <div class="row"><button class="btn y" type="submit">更新密碼</button></div>
+        <p class="msg" id="pw-msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>小提醒</h2>
+      <ul class="tips">
+        <li>照片太大會自動縮小，手機直接拍的照片也可以上傳。</li>
+        <li>換好後，打開網站重新整理就會看到新的圖。</li>
+        <li>不滿意隨時可以再換，或按「恢復」回到原本的樣子。</li>
+      </ul>
+    </section>
+  </div>
+</div></main>
+
+<footer class="band"><div class="wrap"><p>這個頁面不會出現在網站選單裡，請不要把帳號密碼給別人。</p></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const SB_URL='https://cavzwrzvhcjfqphbcxst.supabase.co';
+const SB_KEY='sb_publishable_HJwzzJiv0mBmsf9vwZ9UPQ_9lQTfaF8';
+const DOMAIN='@liumama-tangyuan.example';
+const BUCKET='branding';
+const PUB=SB_URL+'/storage/v1/object/public/'+BUCKET+'/';
+const $=id=>document.getElementById(id);
+const MAX={logo:{w:900,h:300},hero:{w:1600,h:1600}};
+let sb=null,settings={logo_url:null,hero_url:null};
+
+const say=(el,txt,ok)=>{el.textContent=txt;el.className='msg'+(txt?(ok?' ok':' bad'):'')};
+const pathOf=u=>typeof u==='string'&&u.startsWith(PUB)?decodeURIComponent(u.slice(PUB.length)):null;
+
+const showCur=slot=>{
+  const box=document.querySelector(`[data-slot="${slot}"] [data-cur]`),u=settings[slot+'_url'];
+  box.textContent='';
+  if(pathOf(u)){const i=new Image();i.src=u;i.alt='目前的圖片';box.append(i)}
+  else{const e=document.createElement('em');e.textContent=slot==='logo'?'劉媽媽手工大湯圓（文字）':'目前是湯圓插畫';box.append(e)}
+};
+
+const shrink=(file,{w,h})=>new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    const r=Math.min(1,w/img.naturalWidth,h/img.naturalHeight);
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*r);c.height=Math.round(img.naturalHeight*r);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    c.toBlob(b=>{
+      if(b&&b.type==='image/webp')return res(b);
+      c.toBlob(b2=>b2?res(b2):rej(new Error('壓縮失敗')),file.type==='image/png'?'image/png':'image/jpeg',.88);
+    },'image/webp',.88);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('讀不到這張圖片，請換一張 JPG 或 PNG'))};
+  img.src=url;
+});
+
+const loadSettings=async()=>{
+  const {data,error}=await sb.from('site_settings').select('logo_url,hero_url').eq('id',1).single();
+  if(error)throw error;settings=data;showCur('logo');showCur('hero');
+};
+
+const save=async(slot,url)=>{
+  const patch={[slot+'_url']:url,updated_at:new Date().toISOString()};
+  const {data,error}=await sb.from('site_settings').update(patch).eq('id',1).select();
+  if(error)throw error;
+  if(!data||!data.length)throw new Error('這個帳號沒有修改權限');
+  const old=pathOf(settings[slot+'_url']);settings[slot+'_url']=url;showCur(slot);
+  if(old)await sb.storage.from(BUCKET).remove([old]);
+};
+
+for(const sec of document.querySelectorAll('[data-slot]')){
+  const slot=sec.dataset.slot,file=sec.querySelector('[data-file]'),up=sec.querySelector('[data-up]'),msg=sec.querySelector('[data-msg]'),cur=sec.querySelector('[data-cur]');
+  file.addEventListener('change',()=>{
+    say(msg,'');up.disabled=!file.files.length;
+    if(file.files.length){const i=new Image();i.src=URL.createObjectURL(file.files[0]);i.alt='預覽';cur.textContent='';cur.append(i);say(msg,'這是預覽，按「上傳並換上」才會換到網站上。',true)}
+    else showCur(slot);
+  });
+  up.addEventListener('click',async()=>{
+    const f=file.files[0];if(!f)return;
+    if(f.size>25*1024*1024)return say(msg,'檔案太大（超過 25MB），請換一張。');
+    up.disabled=true;say(msg,'上傳中，請稍等…',true);
+    try{
+      const blob=await shrink(f,MAX[slot]);
+      const ext=blob.type==='image/webp'?'webp':blob.type==='image/png'?'png':'jpg';
+      const path=`${slot}/${Date.now()}.${ext}`;
+      const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:blob.type,cacheControl:'31536000',upsert:false});
+      if(error)throw error;
+      await save(slot,PUB+path);
+      file.value='';say(msg,'換好了！打開網站重新整理就會看到。',true);
+    }catch(e){say(msg,'上傳失敗：'+(e.message||'請再試一次'));up.disabled=false}
+  });
+  sec.querySelector('[data-reset]').addEventListener('click',async()=>{
+    say(msg,'處理中…',true);
+    try{await save(slot,null);file.value='';up.disabled=true;say(msg,slot==='logo'?'已恢復文字店名。':'已恢復湯圓插畫。',true)}
+    catch(e){say(msg,'失敗：'+(e.message||'請再試一次'))}
+  });
+}
+
+const enter=async()=>{
+  $('login-box').hidden=true;$('app').hidden=false;
+  try{await loadSettings()}catch(e){say(document.querySelector('[data-slot="logo"] [data-msg]'),'讀取設定失敗，請重新整理')}
+};
+
+$('login-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  let acct=$('acct').value.trim();const pw=$('pw').value;
+  if(!acct||!pw)return say($('login-msg'),'請輸入帳號和密碼。');
+  if(!acct.includes('@'))acct+=DOMAIN;
+  $('login-btn').disabled=true;say($('login-msg'),'登入中…',true);
+  const {error}=await sb.auth.signInWithPassword({email:acct.toLowerCase(),password:pw});
+  $('login-btn').disabled=false;
+  if(error)return say($('login-msg'),'帳號或密碼不對，請再試一次。');
+  const {data:ok}=await sb.rpc('is_site_admin');
+  if(!ok){await sb.auth.signOut();return say($('login-msg'),'這個帳號沒有管理權限。')}
+  say($('login-msg'),'');$('pw').value='';enter();
+});
+
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();$('app').hidden=true;$('login-box').hidden=false});
+
+$('pw-form').addEventListener('submit',async e=>{
+  e.preventDefault();const a=$('pw1').value,b=$('pw2').value;
+  if(a.length<8)return say($('pw-msg'),'新密碼至少要 8 個字。');
+  if(a!==b)return say($('pw-msg'),'兩次輸入的密碼不一樣。');
+  const {error}=await sb.auth.updateUser({password:a});
+  if(error)return say($('pw-msg'),'更新失敗：'+error.message);
+  $('pw1').value='';$('pw2').value='';say($('pw-msg'),'密碼已更新，下次請用新密碼登入。',true);
+});
+
+const boot=async()=>{
+  if(!window.supabase){$('boot').textContent='載入失敗，請檢查網路後重新整理。';return}
+  sb=window.supabase.createClient(SB_URL,SB_KEY);
+  $('boot').hidden=true;
+  const {data}=await sb.auth.getSession();
+  if(data.session){const {data:ok}=await sb.rpc('is_site_admin');if(ok)return enter();await sb.auth.signOut()}
+  $('login-box').hidden=false;
+};
+boot();
+}
+</script>
+</body>
+</html>
