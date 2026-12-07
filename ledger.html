@@ -28,6 +28,13 @@
 .sec small{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute)}
 .fr{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
 .fr label{font-weight:700;font-size:15px;line-height:1.3}
+.mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:4px 0 6px;position:sticky;top:-16px;z-index:2}
+.mt button{border:0;background:none;border-radius:9px;min-height:48px;font:700 15px "Noto Sans TC",sans-serif;color:var(--mute);line-height:1.2;padding:4px}
+.mt button small{display:block;font-weight:500;font-size:12px;font-variant-numeric:tabular-nums}
+.mt button[aria-selected=true]{background:var(--surf);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mt button.has:not([aria-selected=true]) small{color:var(--ink)}
+.mt button.err small{color:var(--red);font-weight:700}
+.fr.old label{color:var(--mute)}
 .fr label i{font-style:normal;font-size:11px;font-weight:700;background:var(--soft);color:var(--mute);border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .fr input{min-height:44px;text-align:right;font-variant-numeric:tabular-nums}
 .fr .eq{grid-column:2;text-align:right;font-size:13px;color:var(--mute);min-height:0}
@@ -118,8 +125,9 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
     <section id="tab-rep" hidden>
       <div class="stats four" id="r-stats"></div>
       <div class="grid2">
-        <div class="card"><h2>成本佔營收</h2><div id="r-ratio"></div><p class="muted small" style="margin:8px 0 0">和原本試算表下方的比例算法相同。</p></div>
-        <div class="card"><h2>收入來源</h2><div id="r-inc"></div></div>
+        <div class="card"><h2>成本佔營收</h2><div id="r-ratio"></div><p class="muted small" style="margin:8px 0 0">房租水電包含勞健保，和原本試算表的算法相同。</p></div>
+        <div class="card"><h2>收入來源</h2><div id="r-inc"></div>
+          <h2 style="margin-top:22px">支出付款方式</h2><div id="r-meth"></div><p class="muted small" style="margin:8px 0 0">現金支出會從現金收入扣掉，算出現金結餘。</p></div>
         <div class="card"><h2>支出明細</h2><div id="r-exp"></div></div>
         <div class="card yr"><h2>每月比較</h2><div class="rows" id="r-year"></div></div>
       </div>
@@ -137,7 +145,7 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
         <button class="b p" type="button" id="b-add">＋ 新增帳單</button>
         <button class="b" type="button" id="b-copy">從上個月複製清單</button>
       </div>
-      <p class="muted small">這裡是每月要繳的帳單提醒，打勾代表已經付了。實際付出去的錢，請在「每日」記到當天的支出（通常是「房租水電勞健保」），這張清單不會重複扣在結餘裡。</p>
+      <p class="muted small">這裡是每月要繳的帳單提醒，打勾代表已經付了。實際付出去的錢，請在「每日」記到當天的支出（例如「房租」「勞健保」「企業貸款」），這張清單不會重複扣在結餘裡。</p>
     </section>
 
     <!-- 開店投資 -->
@@ -160,9 +168,10 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
     <p class="muted small" style="margin:8px 0 0;text-align:center">可以直接打算式，例如 1370+7360 或 2400*3。</p>
     <div class="sec">收入 <small>外送平台打「銷售額」，會自動扣抽成</small></div>
     <div id="f-inc"></div>
-    <div class="sec">支出 <small>標「現金」的算進現金結餘</small></div>
+    <div class="sec">支出 <small>先選付款方式，再填金額</small></div>
+    <div class="mt" role="tablist" aria-label="付款方式" id="f-mt"></div>
     <div id="f-exp"></div>
-    <details class="memo"><summary>備忘（不算進收支）</summary><div id="f-memo"></div></details>
+    <details class="memo" id="f-memo-box"><summary>備忘（舊資料，不算進收支）</summary><div id="f-memo"></div></details>
     <div class="dsum" id="f-sum"></div>
     <div class="acts">
       <span class="sp"></span>
@@ -201,13 +210,23 @@ const SB_KEY='sb_publishable_HJwzzJiv0mBmsf9vwZ9UPQ_9lQTfaF8';
 const DOMAIN='@liumama-tangyuan.example';
 const WD='日一二三四五六';
 
-/* 欄位：和原本試算表一樣。第三格＝預設實收比例（外送平台）或 true＝現金支出 */
+/* 收入欄位。第三格＝預設實收比例（外送平台） */
 const INC=[['cash','現金收入'],['linepay','LINE Pay',.98],['uber','Uber Eats',.65],['panda','Foodpanda',.62]];
-const EXP=[['food_monthly','食材月結'],['food_transfer','食材轉帳'],['food_cash','食材',true],['dry_cash','南北貨',true],['gas_cash','瓦斯',true],['ware_cash','餐具',true],['pos','POS 機相關'],['other_transfer','其他轉帳'],['other_cash','其他',true],['salary','薪資',true],['rent','房租水電勞健保']];
+/* 支出：付款方式 × 項目，存成 x.付款方式.項目 */
+const METHODS=[['cash','現金'],['transfer','轉帳'],['monthly','月結']];
+const ITEMS=[['rent','房租','房租水電'],['salary','薪資','人事'],['utility','水電','房租水電'],['insurance','勞健保','房租水電'],['loan','企業貸款','貸款'],
+  ['xinsheng','新生餐具','餐具備品'],['egg','蛋商','食材'],['meat','肉商','食材'],['noodle','麵商','食材'],['huaxun','華勛菜商','食材'],['shangqing','尚青菜商','食材'],
+  ['quanchang','泉昌行','食材'],['zhongzhen','忠貞蛋糧行','食材'],['shallot','台南紅蔥頭','食材'],['gas','瓦斯行','瓦斯'],['ol_food','網購食材','食材'],['ol_supply','網購備品','餐具備品'],['pos','POS 機耗材','POS 機']];
+/* 舊試算表的分類：只有那天有資料時才顯示 */
+const OLD_ITEMS=[['food','食材（舊）','食材'],['dry','南北貨（舊）','食材'],['ware','餐具（舊）','餐具備品'],['posold','POS 機相關（舊）','POS 機'],['other','其他（舊）','其他'],['rentold','房租水電勞健保（舊）','房租水電']];
 const MEMO=[['pork','豬肉'],['veg','華勛菜商']];
-const INC_K=INC.map(x=>x[0]),EXP_K=EXP.map(x=>x[0]),CASH_K=EXP.filter(x=>x[2]===true).map(x=>x[0]);
-const LABEL=Object.fromEntries([...INC,...EXP,...MEMO].map(([k,l])=>[k,l]));
-const RATIOS=[['人事',['salary']],['食材',['food_monthly','food_transfer','food_cash','dry_cash']],['餐具',['ware_cash']],['瓦斯',['gas_cash']],['房租水電',['rent']],['POS 機',['pos']],['其他',['other_transfer','other_cash']]];
+const INC_K=INC.map(x=>x[0]);
+const ITEM=Object.fromEntries([...ITEMS,...OLD_ITEMS].map(([c,l,g])=>[c,{l,g}]));
+const MLABEL=Object.fromEntries(METHODS);
+const xk=(m,c)=>`x.${m}.${c}`;
+const xp=k=>{const p=k.split('.');return p[0]==='x'&&p.length===3?{m:p[1],c:p[2]}:null};
+const LABEL=k=>{const x=xp(k);if(x)return `${MLABEL[x.m]||x.m}・${ITEM[x.c]?ITEM[x.c].l:x.c}`;return Object.fromEntries([...INC,...MEMO])[k]||k};
+const GROUPS=['人事','食材','餐具備品','瓦斯','房租水電','POS 機','貸款','其他'];
 
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -247,11 +266,12 @@ for(const b of document.querySelectorAll('#ed [data-close]'))b.addEventListener(
 
 /* 一天（或一個月）的合計 */
 const totals=list=>{
-  const t={rev:0,exp:0,cashIn:0,cashOut:0,f:{}};
-  for(const e of list){const a=+e.amount;t.f[e.field]=(t.f[e.field]||0)+a;
-    if(INC_K.includes(e.field))t.rev+=a;else if(EXP_K.includes(e.field))t.exp+=a;
-    if(e.field==='cash')t.cashIn+=a;if(CASH_K.includes(e.field))t.cashOut+=a}
-  t.bal=t.rev-t.exp;t.cashBal=t.cashIn-t.cashOut;return t;
+  const t={rev:0,exp:0,cashIn:0,cashOut:0,f:{},item:{},m:{},g:{}};
+  for(const e of list){const a=+e.amount,x=xp(e.field);t.f[e.field]=(t.f[e.field]||0)+a;
+    if(INC_K.includes(e.field))t.rev+=a;
+    else if(x){t.exp+=a;t.item[x.c]=(t.item[x.c]||0)+a;t.m[x.m]=(t.m[x.m]||0)+a;const g=ITEM[x.c]?ITEM[x.c].g:'其他';t.g[g]=(t.g[g]||0)+a}
+    if(e.field==='cash')t.cashIn+=a}
+  t.cashOut=t.m.cash||0;t.bal=t.rev-t.exp;t.cashBal=t.cashIn-t.cashOut;return t;
 };
 
 /* ---------- 分頁與月份 ---------- */
@@ -284,8 +304,10 @@ const loadMonth=async()=>{
 };
 const loadRates=async()=>{
   for(const [k,,def] of INC.filter(x=>x[2])){
-    const {data}=await sb.from('ledger_entries').select('rate').eq('field',k).not('rate','is',null).order('entry_date',{ascending:false}).limit(1);
-    lastRates[k]=data&&data[0]&&+data[0].rate||def;
+    /* 最近 10 次最常用的比例（不算 1，那代表當天直接打實收） */
+    const {data}=await sb.from('ledger_entries').select('rate').eq('field',k).not('rate','is',null).order('entry_date',{ascending:false}).limit(10);
+    const c=new Map();for(const r of data||[]){const v=+r.rate;if(v>0&&v<1)c.set(v,(c.get(v)||0)+1)}
+    lastRates[k]=[...c].sort((x,y)=>y[1]-x[1])[0]?.[0]||def;
   }
 };
 const refresh=async()=>{
@@ -319,6 +341,8 @@ $('d-today').addEventListener('click',()=>openDay(ymd(new Date())));
 
 /* 每日表單 */
 let cur=null,dirty=false;
+const showMethod=m=>{for(const b of $('f-mt').children)b.setAttribute('aria-selected',String(b.dataset.m===m));for(const p of $('f-exp').children)p.hidden=p.dataset.mp!==m};
+$('f-mt').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)showMethod(b.dataset.m)});
 const inputRow=(k,label,tag,val)=>`<div class="fr"><label for="i-${k}">${label}${tag?`<i>${tag}</i>`:''}</label><input type="text" inputmode="decimal" id="i-${k}" data-f="${k}" value="${esc(val)}" autocomplete="off"><span class="eq" data-eq="${k}"></span></div>`;
 const openDay=async k=>{
   let list=byDay.get(k);
@@ -335,9 +359,14 @@ const openDay=async k=>{
     const g=e?(e.gross!=null?(e.detail||String(+e.gross)):String(+e.amount)):'';
     return `<div class="fr pf"><label for="i-${k2}">${l}<i>銷售額</i></label><input type="text" inputmode="decimal" id="i-${k2}" data-f="${k2}" value="${esc(g)}" autocomplete="off"><span class="rate">×<input type="text" inputmode="decimal" data-rate="${k2}" value="${r}" aria-label="${l} 實收比例"></span><span class="eq" data-eq="${k2}"></span></div>`;
   }).join('');
-  $('f-exp').innerHTML=EXP.map(([k2,l,c])=>inputRow(k2,l,c===true?'現金':'',v(k2))).join('');
-  $('f-memo').innerHTML=MEMO.map(([k2,l])=>inputRow(k2,l,'',v(k2))).join('');
-  $('dd').querySelector('details.memo').open=MEMO.some(([k2])=>o[k2]);
+  $('f-mt').innerHTML=METHODS.map(([m,l])=>`<button type="button" role="tab" data-m="${m}" aria-selected="false">${l}<small data-msum="${m}"></small></button>`).join('');
+  $('f-exp').innerHTML=METHODS.map(([m])=>`<div data-mp="${m}" role="tabpanel">`+
+    ITEMS.map(([c,l])=>inputRow(xk(m,c),l,'',v(xk(m,c)))).join('')+
+    OLD_ITEMS.filter(([c])=>o[xk(m,c)]).map(([c,l])=>inputRow(xk(m,c),l,'',v(xk(m,c))).replace('class="fr"','class="fr old"')).join('')+'</div>').join('');
+  const hasMemo=MEMO.some(([k2])=>o[k2]);
+  $('f-memo').innerHTML=hasMemo?MEMO.map(([k2,l])=>inputRow(k2,l,'',v(k2))).join(''):'';
+  $('f-memo-box').hidden=!hasMemo;$('f-memo-box').open=false;
+  showMethod('cash');
   calcDay();
   if(!$('dd').open)$('dd').showModal();
   $('dd').querySelector('form').scrollTop=0;
@@ -350,11 +379,11 @@ const readDay=()=>{
     const rateEl=$('dd').querySelector(`[data-rate="${k}"]`);
     eq.className='eq';eq.textContent='';
     if(val===null){continue}
-    if(Number.isNaN(val)){bad.push(LABEL[k]);eq.textContent='看不懂這個算式';eq.className='eq bad';continue}
+    if(Number.isNaN(val)){bad.push(LABEL(k));eq.textContent='看不懂這個算式';eq.className='eq bad';continue}
     const detail=hasOp(raw)?raw.replace(/\s/g,''):'';
     if(rateEl){
       const r=calc(rateEl.value);
-      if(!(r>0&&r<=1)){bad.push(LABEL[k]+' 比例');eq.textContent='比例要介於 0 和 1 之間，例如 0.65';eq.className='eq bad';continue}
+      if(!(r>0&&r<=1)){bad.push(LABEL(k)+' 比例');eq.textContent='比例要介於 0 和 1 之間，例如 0.65';eq.className='eq bad';continue}
       const net=Math.round(val*r*100)/100;
       out[k]={amount:net,gross:val,rate:r,detail};eq.textContent=`實收 ${money(net)}`;
     }else{
@@ -366,19 +395,20 @@ const readDay=()=>{
 const calcDay=()=>{
   const {out,bad}=readDay(),t=totals(Object.entries(out).map(([field,x])=>({field,amount:x.amount})));
   $('f-sum').innerHTML=statBox('營收',money(t.rev))+statBox('支出',money(t.exp))+statBox('結餘',signed(t.bal),cls(t.bal))+statBox('現金結餘',signed(t.cashBal),cls(t.cashBal));
+  for(const [m] of METHODS){const v=t.m[m]||0,el=$('f-mt').querySelector(`[data-msum="${m}"]`);const bd=!!$('f-exp').querySelector(`[data-mp="${m}"] .eq.bad`);el.textContent=bd?'算式有誤':v?money(v):'—';el.parentElement.classList.toggle('has',!!v);el.parentElement.classList.toggle('err',bd)}
   $('f-save').disabled=bad.length>0;
   return {out,bad};
 };
 $('dd').addEventListener('input',()=>{dirty=true;calcDay()});
 const saveDay=async()=>{
-  const {out,bad}=calcDay();if(bad.length){toast('請先修正：'+bad.join('、'),true);return false}
+  const {out,bad}=calcDay();if(bad.length){const b=$('dd').querySelector('.eq.bad');const p=b&&b.closest('[data-mp]');if(p)showMethod(p.dataset.mp);toast('請先修正：'+bad.join('、'),true);return false}
   const k=cur.date,up=[],del=[];
   for(const [f,x] of Object.entries(out)){if(x.amount!==0||x.gross)up.push({entry_date:k,field:f,...x,updated_at:new Date().toISOString()})}
   for(const f of Object.keys(cur.orig))if(!up.some(u=>u.field===f))del.push(f);
   $('f-save').disabled=true;
   if(up.length){const {error}=await sb.from('ledger_entries').upsert(up,{onConflict:'entry_date,field'});if(error){$('f-save').disabled=false;toast('儲存失敗：'+error.message,true);return false}}
   if(del.length){const {error}=await sb.from('ledger_entries').delete().eq('entry_date',k).in('field',del);if(error){$('f-save').disabled=false;toast('儲存失敗：'+error.message,true);return false}}
-  for(const u of up)if(u.rate)lastRates[u.field]=u.rate;
+  for(const u of up)if(u.rate&&u.rate<1)lastRates[u.field]=u.rate;
   $('f-save').disabled=false;dirty=false;
   return true;
 };
@@ -404,16 +434,18 @@ const barRow=(label,v,max,right,sub='')=>`<div class="bar-r" title="${esc(label)
 const drawReport=()=>{
   const T=totals(rows);
   $('r-stats').innerHTML=statBox('營收',money(T.rev))+statBox('總支出',money(T.exp))+statBox('結餘',signed(T.bal),cls(T.bal))+statBox('現金結餘',signed(T.cashBal),cls(T.cashBal));
-  if(!rows.length){for(const id of ['r-ratio','r-inc','r-exp'])$(id).innerHTML='<p class="muted" style="margin:0">這個月還沒有記帳。</p>'}
+  if(!rows.length){for(const id of ['r-ratio','r-inc','r-exp','r-meth'])$(id).innerHTML='<p class="muted" style="margin:0">這個月還沒有記帳。</p>'}
   else{
-    const R=RATIOS.map(([l,ks])=>[l,ks.reduce((a,k)=>a+(T.f[k]||0),0)]);
+    const R=GROUPS.map(g=>[g,T.g[g]||0]).filter(([g,v])=>v||!['貸款','其他'].includes(g));
     const maxR=Math.max(...R.map(x=>x[1]),T.bal>0?T.bal:0);
     $('r-ratio').innerHTML=R.map(([l,v])=>barRow(l,v,maxR,pct(v/T.rev),money(v))).join('')+
       `<div class="bar-r"><span class="lb">盈餘</span><span class="tr">${T.bal>0?`<i style="width:${T.bal/maxR*100}%"></i>`:''}</span><span class="v"><b class="${cls(T.bal)}">${pct(T.bal/T.rev)}</b><small>${signed(T.bal)}</small></span></div>`;
     const maxI=Math.max(...INC_K.map(k=>T.f[k]||0));
     $('r-inc').innerHTML=INC.map(([k,l])=>barRow(l,T.f[k]||0,maxI,money(T.f[k]||0),pct((T.f[k]||0)/T.rev))).join('');
-    const ex=EXP.map(([k,l])=>[l,T.f[k]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),maxE=ex.length?ex[0][1]:0;
-    $('r-exp').innerHTML=ex.map(([l,v])=>barRow(l,v,maxE,money(v),pct(v/T.exp))).join('');
+    const ex=Object.entries(T.item).map(([c,v])=>[ITEM[c]?ITEM[c].l:c,v]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),maxE=ex.length?ex[0][1]:0;
+    $('r-exp').innerHTML=ex.length?ex.map(([l,v])=>barRow(l,v,maxE,money(v),pct(v/T.exp))).join(''):'<p class="muted" style="margin:0">這個月還沒有支出。</p>';
+    const maxM=Math.max(...METHODS.map(([m])=>T.m[m]||0));
+    $('r-meth').innerHTML=METHODS.map(([m,l])=>barRow(l,T.m[m]||0,maxM,money(T.m[m]||0),pct((T.m[m]||0)/T.exp))).join('');
   }
   const M=new Map();
   for(const r of monthly){const k=r.month;if(!M.has(k))M.set(k,[]);M.get(k).push({field:r.field,amount:r.amount})}
@@ -423,14 +455,17 @@ const drawReport=()=>{
 };
 $('r-year').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(b){goMonth(parseD(b.dataset.month));scrollTo({top:0})}});
 $('r-csv').addEventListener('click',()=>{
-  const head=['日期',...INC.map(x=>x[1]+(x[2]?'（實收）':'')),'當日營收',...EXP.map(x=>x[1]),'總支出','結餘','現金結餘'];
+  const T=totals(rows);
+  const cols=[...ITEMS,...OLD_ITEMS].map(x=>x[0]).filter(c=>T.item[c]||ITEMS.some(i=>i[0]===c));
+  const head=['日期',...INC.map(x=>x[1]+(x[2]?'（實收）':'')),'當日營收',...cols.map(c=>ITEM[c].l),...METHODS.map(x=>x[1]+'支出'),'總支出','結餘','現金結餘'];
+  const row=(k,t)=>[k,...INC_K.map(f=>t.f[f]||''),t.rev,...cols.map(c=>t.item[c]||''),...METHODS.map(([m])=>t.m[m]||''),t.exp,t.bal,t.cashBal];
   const lines=[head];
   for(let d=1;d<=monthEnd().getDate();d++){
     const k=ymd(new Date(month.getFullYear(),month.getMonth(),d)),t=totals(byDay.get(k)||[]);
     if(!(byDay.get(k)||[]).length)continue;
-    lines.push([k,...INC_K.map(f=>t.f[f]||''),t.rev,...EXP_K.map(f=>t.f[f]||''),t.exp,Math.round(t.bal*100)/100,t.cashBal]);
+    lines.push(row(k,t));
   }
-  const T=totals(rows);lines.push(['合計',...INC_K.map(f=>T.f[f]||0),T.rev,...EXP_K.map(f=>T.f[f]||0),T.exp,Math.round(T.bal*100)/100,T.cashBal]);
+  lines.push(row('合計',T));
   const csv='﻿'+lines.map(r=>r.map(c=>typeof c==='number'?Math.round(c*100)/100:c).map(c=>/[",\n]/.test(String(c))?`"${String(c).replace(/"/g,'""')}"`:c).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
   a.download=`大湯圓收支-${month.getFullYear()}-${pad(month.getMonth()+1)}.csv`;document.body.append(a);a.click();a.remove();
