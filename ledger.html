@@ -68,6 +68,10 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
 .bill .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .bill .v{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
 .bill.done .nm,.bill.done .v{color:var(--mute);text-decoration:line-through}
+.opbar{grid-column:1 / -1;display:flex;gap:8px;justify-content:flex-end;padding:6px 0 2px}
+.opbar button{flex:0 0 auto;min-width:58px;min-height:46px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;font:700 22px/1 system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.opbar button:active{background:var(--line)}
+@media (hover:hover) and (pointer:fine){.opbar{display:none}}
 @media(max-width:1000px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
   .tabs{grid-template-columns:repeat(4,1fr)}
@@ -544,6 +548,37 @@ $('e-del').addEventListener('click',async()=>{
   const {error}=await sb.from(ed.kind==='bill'?'ledger_bills':'ledger_capex').delete().eq('id',ed.row.id);
   if(error)return toast('刪除失敗：'+error.message,true);
   $('ed').close();toast('已刪除');refresh();
+});
+
+/* ---------- 手機數字鍵盤沒有 + −，在正在輸入的金額下面補按鈕 ---------- */
+const opbar=document.createElement('div');opbar.className='opbar';opbar.hidden=true;
+opbar.innerHTML=[['+','加'],['-','減'],['*','乘'],['/','除']].map(([o,n])=>`<button type="button" data-op="${o}" aria-label="${n}">${{'+':'＋','-':'－','*':'×','/':'÷'}[o]}</button>`).join('');
+let opTarget=null;
+const isAmt=el=>el&&el.tagName==='INPUT'&&(el.matches('#dd [data-f]')||el.id==='e-amt');
+document.addEventListener('focusin',e=>{
+  if(!isAmt(e.target))return;
+  opTarget=e.target;const row=opTarget.closest('.fr');
+  if(row)row.append(opbar);else opTarget.after(opbar);
+  opbar.hidden=false;setTimeout(showOps,350);
+});
+/* 鍵盤打開後，確保按鈕沒有被鍵盤或下方合計擋住 */
+const showOps=()=>{
+  if(opbar.hidden)return;
+  const vv=window.visualViewport,r=opbar.getBoundingClientRect();
+  let limit=vv?vv.offsetTop+vv.height:innerHeight;
+  const sum=opbar.closest('#dd')&&$('f-sum').getBoundingClientRect();
+  if(sum&&sum.top<limit)limit=sum.top;
+  const over=r.bottom+8-limit,sc=opbar.closest('form');
+  if(over>0&&sc)sc.scrollTop+=over;
+};
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(showOps,50));
+document.addEventListener('focusout',e=>{if(e.target===opTarget)setTimeout(()=>{if(document.activeElement!==opTarget)opbar.hidden=true},0)});
+opbar.addEventListener('pointerdown',e=>e.preventDefault());/* 按按鈕時不要讓鍵盤收起來 */
+opbar.addEventListener('click',e=>{
+  const b=e.target.closest('[data-op]');if(!b||!opTarget)return;
+  const i=opTarget,a=i.selectionStart??i.value.length,z=i.selectionEnd??a;
+  i.setRangeText(b.dataset.op,a,z,'end');i.focus();
+  i.dispatchEvent(new Event('input',{bubbles:true}));
 });
 
 /* ---------- 登入 ---------- */
