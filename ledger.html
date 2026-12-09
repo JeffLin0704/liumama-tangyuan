@@ -35,6 +35,7 @@
 .mt button.has:not([aria-selected=true]) small{color:var(--ink)}
 .mt button.err small{color:var(--red);font-weight:700}
 .fr.old label{color:var(--mute)}
+.mt.plat{position:static;margin:0 0 14px}
 .fr label i{font-style:normal;font-size:11px;font-weight:700;background:var(--soft);color:var(--mute);border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .fr input{min-height:44px;text-align:right;font-variant-numeric:tabular-nums}
 .fr .eq{grid-column:2;text-align:right;font-size:13px;color:var(--mute);min-height:0}
@@ -74,7 +75,7 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
 @media (hover:hover) and (pointer:fine){.opbar{display:none}}
 @media(max-width:1000px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
-  .tabs{grid-template-columns:repeat(4,1fr)}
+  .tabs{grid-template-columns:repeat(5,1fr)}
   .stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dsum{margin:14px -16px 0;padding:10px 16px;bottom:calc(-16px - env(safe-area-inset-bottom))}
   .cols3{gap:0 10px}
@@ -108,6 +109,7 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
     <div class="tabs" role="tablist" aria-label="功能">
       <button type="button" role="tab" data-tab="day" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>每日</button>
       <button type="button" role="tab" data-tab="rep" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>報表</button>
+      <button type="button" role="tab" data-tab="rec" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg>對帳</button>
       <button type="button" role="tab" data-tab="bill" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l2 2 4-4M8 15h8"/></svg>帳單</button>
       <button type="button" role="tab" data-tab="cap" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-6h4v6"/></svg>開店投資</button>
     </div>
@@ -139,6 +141,17 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
         <button class="b" type="button" id="r-csv">下載這個月（Excel 可開）</button>
         <button class="b" type="button" onclick="print()">列印</button>
       </div>
+    </section>
+
+    <!-- 對帳 -->
+    <section id="tab-rec" hidden>
+      <div class="mt plat" role="tablist" aria-label="平台" id="rc-plat">
+        <button type="button" role="tab" data-p="panda" aria-selected="true">Foodpanda<small>每半個月</small></button>
+        <button type="button" role="tab" data-p="uber" aria-selected="false">Uber Eats<small>每兩週</small></button>
+      </div>
+      <div class="card"><div class="rows" id="rc-list"></div></div>
+      <button class="b w" type="button" id="rc-add">＋ 新增對帳期間</button>
+      <p class="muted small">點一期，把對帳單上的「銷售額」和「實際入帳」填進去，系統會和每日記帳的加總比對。對不上時可以看每天明細，點那一天直接修改。</p>
     </section>
 
     <!-- 帳單 -->
@@ -200,6 +213,29 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
       <span class="sp"></span>
       <button class="b" type="button" data-close>取消</button>
       <button class="b p" type="submit" id="e-save">儲存</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 對帳 -->
+<dialog id="rc" aria-labelledby="rc-title">
+  <form id="rc-form" novalidate>
+    <h2 id="rc-title"></h2>
+    <div class="g2"><div><label class="f" for="rc-s">從</label><input type="date" id="rc-s"></div><div><label class="f" for="rc-e">到</label><input type="date" id="rc-e"></div></div>
+    <div class="sec">記帳加總 <small id="rc-days"></small></div>
+    <div class="stats two" id="rc-sys"></div>
+    <details class="memo" id="rc-daybox"><summary>每天明細（點一天可以修改）</summary><div class="rows daylist" id="rc-daylist"></div></details>
+    <div class="sec">對帳單 <small>照對帳單上的數字填</small></div>
+    <div class="fr"><label for="rc-g">銷售額</label><input type="text" inputmode="decimal" id="rc-g" class="rc-amt" autocomplete="off"><span class="eq" id="rc-geq"></span></div>
+    <div class="fr"><label for="rc-n">實際入帳</label><input type="text" inputmode="decimal" id="rc-n" class="rc-amt" autocomplete="off"><span class="eq" id="rc-neq"></span></div>
+    <label class="f" for="rc-note">備註 <small class="muted" style="font-weight:400">可不填</small></label><input type="text" id="rc-note" autocomplete="off">
+    <div class="sec">比對結果</div>
+    <div id="rc-res"></div>
+    <div class="acts">
+      <button class="b del" type="button" id="rc-del">刪除</button>
+      <span class="sp"></span>
+      <button class="b" type="button" id="rc-cancel">取消</button>
+      <button class="b p" type="submit" id="rc-save">儲存核對結果</button>
     </div>
   </form>
 </dialog>
@@ -282,7 +318,7 @@ const totals=list=>{
 const showTab=t=>{
   tab=t;
   for(const x of document.querySelectorAll('[data-tab]'))x.setAttribute('aria-selected',String(x.dataset.tab===t));
-  for(const k of ['day','rep','bill','cap'])$('tab-'+k).hidden=k!==t;
+  for(const k of ['day','rep','rec','bill','cap'])$('tab-'+k).hidden=k!==t;
   $('mbar').hidden=t==='cap';
   scrollTo({top:0});refresh();
 };
@@ -319,6 +355,7 @@ const refresh=async()=>{
   try{
     if(tab==='day'){await loadMonth();drawDays()}
     else if(tab==='rep'){await loadMonth();const r=await sb.from('ledger_monthly').select('*').order('month');if(r.error)throw r.error;monthly=r.data;drawReport()}
+    else if(tab==='rec')await loadRecon();
     else if(tab==='bill'){const r=await sb.from('ledger_bills').select('*').eq('month',ymd(month)).order('sort').order('created_at');if(r.error)throw r.error;bills=r.data;drawBills()}
     else{const r=await sb.from('ledger_capex').select('*').order('sort').order('created_at');if(r.error)throw r.error;capex=r.data;drawCapex()}
   }catch(e){toast('讀取失敗：'+(e.message||e),true)}
@@ -350,7 +387,7 @@ $('f-mt').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b
 const inputRow=(k,label,tag,val)=>`<div class="fr"><label for="i-${k}">${label}${tag?`<i>${tag}</i>`:''}</label><input type="text" inputmode="decimal" id="i-${k}" data-f="${k}" value="${esc(val)}" autocomplete="off"><span class="eq" data-eq="${k}"></span></div>`;
 const openDay=async k=>{
   let list=byDay.get(k);
-  if(!(k>=ymd(month)&&k<=ymd(monthEnd()))){
+  {/* 每次都從資料庫讀，避免顯示舊資料 */
     const {data,error}=await sb.from('ledger_entries').select('*').eq('entry_date',k);if(error)return toast('讀取失敗：'+error.message,true);list=data;
   }
   list=list||[];
@@ -475,6 +512,126 @@ $('r-csv').addEventListener('click',()=>{
   a.download=`大湯圓收支-${month.getFullYear()}-${pad(month.getMonth()+1)}.csv`;document.body.append(a);a.click();a.remove();
 });
 
+/* ---------- 對帳（外送平台對帳單） ---------- */
+const PLAT={panda:'Foodpanda',uber:'Uber Eats'};
+let recPlat='panda',recAnchor=null,recSaved=[],recEntries=[],recP=[];
+const dayDiff=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
+const md=k=>{const d=parseD(k);return `${d.getMonth()+1}/${d.getDate()}`};
+const sysSum=(list,s,e)=>{let g=0,n=0;const days=new Set();for(const x of list)if(x.entry_date>=s&&x.entry_date<=e){g+=x.gross!=null?+x.gross:+x.amount;n+=+x.amount;days.add(x.entry_date)}return{g,n,days:days.size}};
+/* 這個月要對的期間：熊貓 1–15、16–月底；Uber 從第一次對帳的起日開始每 14 天一期（以結束日所在月份歸類） */
+const periods=()=>{
+  const ms=ymd(month),me=ymd(monthEnd()),out=[];
+  if(recPlat==='panda')out.push([ms,ymd(new Date(month.getFullYear(),month.getMonth(),15))],[ymd(new Date(month.getFullYear(),month.getMonth(),16)),me]);
+  else if(recAnchor){
+    for(let k=Math.floor(dayDiff(recAnchor,ms)/14)-1;;k++){const s=ymd(addD(parseD(recAnchor),14*k)),e=ymd(addD(parseD(s),13));if(s>me)break;if(e>=ms&&e<=me)out.push([s,e])}
+  }
+  for(const r of recSaved)if(!out.some(([s,e])=>s===r.start_date&&e===r.end_date))out.push([r.start_date,r.end_date]);
+  const today=ymd(new Date());
+  return out.filter(([s])=>s<=today).sort((a,b)=>b[0].localeCompare(a[0])).map(([s,e])=>({s,e,rec:recSaved.find(r=>r.start_date===s&&r.end_date===e)||null}));
+};
+const loadRecon=async()=>{
+  const a=await sb.from('ledger_recon').select('start_date').eq('platform','uber').order('start_date').limit(1);if(a.error)throw a.error;
+  recAnchor=a.data[0]?a.data[0].start_date:null;
+  const r=await sb.from('ledger_recon').select('*').eq('platform',recPlat).gte('end_date',ymd(month)).lte('end_date',ymd(monthEnd()));if(r.error)throw r.error;
+  recSaved=r.data;recP=periods();
+  const lo=recP.length?recP.map(p=>p.s).sort()[0]:ymd(month),hi=recP.length?recP.map(p=>p.e).sort().pop():ymd(monthEnd());
+  const q=await sb.from('ledger_entries').select('entry_date,amount,gross').eq('field',recPlat).gte('entry_date',lo).lte('entry_date',hi);if(q.error)throw q.error;
+  recEntries=q.data;drawRecon();
+};
+const recStatus=(p,S)=>{
+  if(p.rec){
+    const d=p.rec.stmt_net!=null?+p.rec.stmt_net-S.n:p.rec.stmt_gross!=null?+p.rec.stmt_gross-S.g:null;
+    if(d==null)return ['muted','已存，沒填金額'];
+    return Math.abs(d)<1?['pos','相符 ✓']:['neg',(d>0?'對帳單多 ':'對帳單少 ')+money(Math.abs(d))];
+  }
+  return p.e>=ymd(new Date())?['muted','這期還沒結束']:['muted','還沒對帳'];
+};
+const drawRecon=()=>{
+  for(const b of $('rc-plat').children)b.setAttribute('aria-selected',String(b.dataset.p===recPlat));
+  if(!recP.length){
+    $('rc-list').innerHTML=`<p class="muted" style="margin:0">${recPlat==='uber'&&!recAnchor?'Uber 還沒設定對帳週期。請按下面「＋ 新增對帳期間」，照第一張對帳單上的起訖日填，之後每兩週會自動排好。':'這個月沒有要對帳的期間。'}</p>`;return;
+  }
+  $('rc-list').innerHTML=recP.map((p,i)=>{const S=sysSum(recEntries,p.s,p.e),[c,t]=recStatus(p,S);
+    return `<button type="button" class="r" data-i="${i}"><span class="nm">${md(p.s)} – ${md(p.e)}<small>記帳：銷售額 ${money(S.g)}・實收 ${money(S.n)}</small></span><span class="v"><b class="${c}">${t}</b></span><span class="chev" aria-hidden="true">›</span></button>`}).join('');
+};
+$('rc-plat').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&b.dataset.p!==recPlat){recPlat=b.dataset.p;refresh()}});
+$('rc-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openRc(recP[+b.dataset.i])});
+$('rc-add').addEventListener('click',()=>{
+  const t=new Date(),y=t.getFullYear(),m=t.getMonth();let s;
+  if(recPlat==='panda'){s=t.getDate()>15?new Date(y,m,1):new Date(y,m-1,16);openRc({s:ymd(s),e:ymd(t.getDate()>15?new Date(y,m,15):new Date(y,m,0)),rec:null});return}
+  if(recAnchor)s=addD(parseD(recAnchor),14*(Math.floor(dayDiff(recAnchor,ymd(t))/14)-1));
+  else s=addD(t,-((t.getDay()+6)%7)-14);/* 前兩週的星期一 */
+  openRc({s:ymd(s),e:ymd(addD(s,13)),rec:null});
+});
+
+let rc=null;
+const amtVal=(raw,num)=>raw||(num!=null?String(+num):'');
+const openRc=p=>{
+  rc={rec:p.rec,list:[],bad:''};
+  $('rc-title').textContent=`${PLAT[recPlat]} 對帳`;
+  $('rc-s').value=p.s;$('rc-e').value=p.e;
+  $('rc-g').value=p.rec?amtVal(p.rec.stmt_gross_detail,p.rec.stmt_gross):'';
+  $('rc-n').value=p.rec?amtVal(p.rec.stmt_net_detail,p.rec.stmt_net):'';
+  $('rc-note').value=p.rec?p.rec.note:'';
+  $('rc-del').hidden=!p.rec;$('rc-daybox').open=false;
+  $('rc').showModal();$('rc-form').scrollTop=0;loadRc();
+};
+const loadRc=async()=>{
+  const s=$('rc-s').value,e=$('rc-e').value;
+  if(!s||!e||e<s||dayDiff(s,e)>62){rc.list=[];rc.bad='日期不對：結束日要在開始日之後，最多 62 天。';drawRc();return}
+  rc.bad='';
+  const {data,error}=await sb.from('ledger_entries').select('entry_date,amount,gross').eq('field',recPlat).gte('entry_date',s).lte('entry_date',e).order('entry_date');
+  if(error)return toast('讀取失敗：'+error.message,true);
+  rc.list=data;drawRc();
+};
+const drawRc=()=>{
+  const s=$('rc-s').value,e=$('rc-e').value;
+  if(rc.bad){$('rc-days').textContent='';$('rc-sys').innerHTML='';$('rc-daylist').innerHTML='';$('rc-res').innerHTML=`<p class="sum bad" style="margin:0">${rc.bad}</p>`;$('rc-save').disabled=true;return}
+  const S=sysSum(rc.list,s,e),n=dayDiff(s,e)+1;
+  $('rc-days').textContent=`${n} 天中有 ${S.days} 天有記`;
+  $('rc-sys').innerHTML=statBox('銷售額',money(S.g))+statBox('實收（記帳估的）',money(S.n));
+  const by=new Map(rc.list.map(x=>[x.entry_date,x])),rows=[];
+  for(let i=0;i<n;i++){const k=ymd(addD(parseD(s),i)),x=by.get(k);
+    rows.push(`<button type="button" class="r${x?'':' empty'}" data-day="${k}"><span class="nm">${mdw(parseD(k))}</span><span class="v">${x?`<b>${money(x.gross!=null?+x.gross:+x.amount)}</b><small>實收 ${money(+x.amount)}</small>`:'<span class="muted small">沒記</span>'}</span><span class="chev" aria-hidden="true">›</span></button>`)}
+  $('rc-daylist').innerHTML=rows.join('');
+  const rg=$('rc-g').value.trim(),rn=$('rc-n').value.trim(),g=calc(rg),nt=calc(rn);
+  const eq=(id,raw,v)=>{const el=$(id);el.className='eq';el.textContent='';if(Number.isNaN(v)){el.textContent='看不懂這個算式';el.className='eq bad'}else if(v!=null&&hasOp(raw))el.textContent='= '+money(v)};
+  eq('rc-geq',rg,g);eq('rc-neq',rn,nt);
+  $('rc-save').disabled=Number.isNaN(g)||Number.isNaN(nt);
+  const ok=v=>v!=null&&!Number.isNaN(v);
+  const line=(l,st,sy)=>{const d=st-sy,same=Math.abs(d)<1;return `<div class="r"><span class="nm">${l}<small>對帳單 ${money(st)}・記帳 ${money(sy)}</small></span><span class="v"><b class="${same?'pos':'neg'}">${same?'相符 ✓':(d>0?'對帳單多 ':'對帳單少 ')+money(Math.abs(d))}</b></span></div>`};
+  const out=[],tips=[];
+  if(ok(g))out.push(line('銷售額',g,S.g));
+  if(ok(nt))out.push(line('實際入帳',nt,S.n));
+  if(ok(g)&&g>0&&ok(nt))tips.push(`實際拿到銷售額的 ${pct(nt/g)}，記帳是用 ${S.g?pct(S.n/S.g):'—'} 估的。`);
+  if(ok(g)&&Math.abs(g-S.g)>=1)tips.push('銷售額對不上：打開「每天明細」和對帳單的每日金額對照，點那一天就能修改。');
+  else if(ok(g)&&ok(nt)&&Math.abs(nt-S.n)>=1)tips.push('銷售額對得上，差別在抽成或平台費用（例如活動折扣、退款）。');
+  $('rc-res').innerHTML=out.length?`<div class="rows">${out.join('')}</div>${tips.length?`<p class="muted small" style="margin:8px 0 0">${tips.join(' ')}</p>`:''}`:'<p class="muted small" style="margin:0">填上對帳單的金額，就會自動比對。</p>';
+};
+$('rc-form').addEventListener('input',e=>{if(e.target.type==='date')loadRc();else drawRc()});
+$('rc-daylist').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b)openDay(b.dataset.day)});
+$('dd').addEventListener('close',()=>{if($('rc').open)loadRc()});
+$('rc-cancel').addEventListener('click',()=>$('rc').close());
+$('rc-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const s=$('rc-s').value,en=$('rc-e').value,rg=$('rc-g').value.trim(),rn=$('rc-n').value.trim(),g=calc(rg),nt=calc(rn);
+  if(rc.bad||Number.isNaN(g)||Number.isNaN(nt))return;
+  const rec={platform:recPlat,start_date:s,end_date:en,stmt_gross:g,stmt_net:nt,stmt_gross_detail:hasOp(rg)?rg.replace(/\s/g,''):'',stmt_net_detail:hasOp(rn)?rn.replace(/\s/g,''):'',note:$('rc-note').value.trim(),checked_at:new Date().toISOString()};
+  $('rc-save').disabled=true;
+  const {error}=rc.rec?await sb.from('ledger_recon').update(rec).eq('id',rc.rec.id):await sb.from('ledger_recon').upsert(rec,{onConflict:'platform,start_date,end_date'});
+  $('rc-save').disabled=false;
+  if(error)return toast('儲存失敗：'+(error.code==='23505'?'這個期間已經有對帳紀錄了。':error.message),true);
+  $('rc').close();toast('已儲存對帳結果');
+  const d=parseD(en);if(d<month||d>monthEnd())month=new Date(d.getFullYear(),d.getMonth(),1);
+  refresh();
+});
+$('rc-del').addEventListener('click',async()=>{
+  if(!rc.rec||!confirm('確定要刪除這筆對帳紀錄嗎？'))return;
+  const {error}=await sb.from('ledger_recon').delete().eq('id',rc.rec.id);
+  if(error)return toast('刪除失敗：'+error.message,true);
+  $('rc').close();toast('已刪除');refresh();
+});
+
 /* ---------- 帳單 ---------- */
 const drawBills=()=>{
   const tot=bills.reduce((a,b)=>a+(+b.amount||0),0),un=bills.filter(b=>!b.paid).reduce((a,b)=>a+(+b.amount||0),0);
@@ -554,7 +711,7 @@ $('e-del').addEventListener('click',async()=>{
 const opbar=document.createElement('div');opbar.className='opbar';opbar.hidden=true;
 opbar.innerHTML=[['+','加'],['-','減'],['*','乘'],['/','除']].map(([o,n])=>`<button type="button" data-op="${o}" aria-label="${n}">${{'+':'＋','-':'－','*':'×','/':'÷'}[o]}</button>`).join('');
 let opTarget=null;
-const isAmt=el=>el&&el.tagName==='INPUT'&&(el.matches('#dd [data-f]')||el.id==='e-amt');
+const isAmt=el=>el&&el.tagName==='INPUT'&&(el.matches('#dd [data-f]')||el.id==='e-amt'||el.classList.contains('rc-amt'));
 document.addEventListener('focusin',e=>{
   if(!isAmt(e.target))return;
   opTarget=e.target;const row=opTarget.closest('.fr');
