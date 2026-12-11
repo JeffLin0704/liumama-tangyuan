@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特戰英豪 每日商店查詢</title>
+<style>
+  :root {
+    --bg: #0f1923; --panel: #17232f; --panel2: #1f2d3a; --line: #2c3d4d;
+    --text: #ece8e1; --muted: #8b97a3; --accent: #ff4655; --gold: #f5c45b; --ok: #3ad1a0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+  a { color: var(--accent); }
+  header { padding: 22px 20px 10px; max-width: 1100px; margin: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+  header h1 span { color: var(--accent); }
+  header .sp { flex: 1; }
+  header select { width: auto; }
+  main { max-width: 1100px; margin: auto; padding: 0 20px 40px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 14px 0; }
+  .steps { margin: 0; padding-left: 20px; color: var(--muted); }
+  .steps li { margin: 6px 0; }
+  .steps b { color: var(--text); }
+  textarea, input, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font: inherit; }
+  textarea { min-height: 70px; resize: vertical; font-family: ui-monospace, monospace; font-size: 12px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .row > * { flex: 0 0 auto; }
+  .row select { width: auto; }
+  button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+  button:disabled { opacity: .5; cursor: wait; }
+  details summary { cursor: pointer; color: var(--muted); margin-top: 10px; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .error { background: #3a1a20; border: 1px solid var(--accent); color: #ffb3ba; padding: 10px 14px; border-radius: 6px; margin-top: 12px; }
+  .player { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .player .name { font-size: 20px; font-weight: 700; }
+  .player .name small { color: var(--muted); font-weight: 400; }
+  .wallet { display: flex; gap: 14px; flex-wrap: wrap; }
+  .wallet span { background: var(--panel2); padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+  .badge { background: var(--gold); color: #000; font-size: 12px; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+  h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 18px; margin: 0 0 12px; }
+  h2 .timer { font-size: 14px; color: var(--muted); font-weight: 400; }
+  h2 .timer b { color: var(--text); font-variant-numeric: tabular-nums; }
+  h2 .sp { flex: 1; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .item { position: relative; background: linear-gradient(160deg, var(--panel2), var(--bg)); border: 1px solid var(--line); border-top: 3px solid var(--tier, var(--line)); border-radius: 8px; padding: 14px; min-height: 210px; display: flex; flex-direction: column; }
+  .item .img { height: 110px; display: flex; align-items: center; justify-content: center; margin: 6px 0 10px; }
+  .item .img img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+  .item .nm { font-weight: 700; }
+  .item .meta { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .item .meta img { width: 16px; height: 16px; }
+  .item .price { margin-top: auto; padding-top: 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .item .price .vp { font-size: 18px; font-weight: 700; }
+  .item .price s { color: var(--muted); }
+  .item .off { position: absolute; top: 10px; right: 10px; background: var(--ok); color: #000; font-weight: 800; padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+  .item .vid { font-size: 12px; }
+  /* 夜市翻牌 */
+  .flip { perspective: 900px; cursor: pointer; min-height: 230px; }
+  .flip .inner { position: relative; height: 100%; min-height: 230px; transition: transform .6s; transform-style: preserve-3d; }
+  .flip.open .inner { transform: rotateY(180deg); }
+  .flip .face { position: absolute; inset: 0; backface-visibility: hidden; }
+  .flip .face.back { transform: rotateY(180deg); }
+  .flip .cover { height: 100%; border-radius: 8px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    background: repeating-linear-gradient(45deg, #241430 0 12px, #1b1025 12px 24px); color: #d7b7ff; font-weight: 700; letter-spacing: 2px; }
+  .flip .cover small { color: var(--muted); letter-spacing: 0; font-weight: 400; }
+  .flip.open { cursor: default; }
+  .flip .face .item { height: 100%; min-height: 0; }
+  .flip .cover b { font-size: 40px; line-height: 1; }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .item { padding: 10px; min-height: 190px; }
+    .item .img { height: 70px; }
+    .item .price .vp { font-size: 15px; }
+    .flip, .flip .inner { min-height: 215px; }
+  }
+  .empty { color: var(--muted); padding: 20px; text-align: center; background: var(--panel2); border-radius: 8px; }
+  .bundle { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; background: var(--panel2); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  .bundle img { width: 320px; max-width: 100%; border-radius: 6px; }
+  .bundle .nm { font-size: 18px; font-weight: 700; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>特戰英豪</span> 每日商店查詢</h1>
+  <div class="sp"></div>
+  <select id="lang" title="語言">
+    <option value="zh-TW">繁體中文</option>
+    <option value="zh-CN">简体中文</option>
+    <option value="en-US">English</option>
+    <option value="ja-JP">日本語</option>
+    <option value="ko-KR">한국어</option>
+  </select>
+</header>
+
+<main>
+  <section class="card" id="loginCard">
+    <ol class="steps">
+      <li>按下 <b>「開啟 Riot 登入頁」</b>，用你的 Riot 帳號登入。</li>
+      <li>登入後瀏覽器會跳到 <b>playvalorant.com</b>，把<b>網址列整串網址</b>複製起來（網址裡有 <code>access_token=</code>）。</li>
+      <li>貼到下面，按 <b>「查詢商店」</b>。</li>
+    </ol>
+    <div class="row">
+      <button class="ghost" id="openLogin">開啟 Riot 登入頁 ↗</button>
+    </div>
+    <textarea id="tokenInput" placeholder="https://playvalorant.com/opt_in#access_token=eyJ...&id_token=eyJ..."></textarea>
+    <details>
+      <summary>進階選項</summary>
+      <div class="row">
+        <label>伺服器：
+          <select id="shard">
+            <option value="ap">亞太（台灣 / 港澳 / 東南亞 / 日本 / 澳洲）</option>
+            <option value="kr">韓國</option>
+            <option value="na">北美 / 拉丁美洲 / 巴西</option>
+            <option value="eu">歐洲</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">網址裡有 id_token 時會自動判斷伺服器；只貼 access_token 時才會用這裡的設定。</p>
+      <label class="hint">或貼上 Riot 的 <code>ssid</code> cookie（不用每小時重新登入，但這等同帳號登入憑證，請勿外流；本頁不會儲存）：</label>
+      <input id="ssidInput" type="password" autocomplete="off" placeholder="ssid cookie 值（可留空）">
+    </details>
+    <div class="row">
+      <button id="queryBtn">查詢商店</button>
+      <button class="ghost" id="demoBtn">看示範畫面</button>
+      <button class="ghost hidden" id="logoutBtn">清除登入資訊</button>
+    </div>
+    <div id="error" class="error hidden"></div>
+    <p class="hint">登入資訊只會暫存在這個分頁（關掉分頁就消失），送到本站伺服器轉給 Riot 查詢，伺服器不會保存。token 約 1 小時後失效。</p>
+  </section>
+
+  <div id="result" class="hidden">
+    <section class="card player" id="player"></section>
+
+    <section class="card">
+      <h2>每日商店 <span class="timer">刷新倒數 <b data-end id="dailyTimer">--</b></span></h2>
+      <div class="grid" id="daily"></div>
+    </section>
+
+    <section class="card">
+      <h2>夜市 <span class="timer" id="nmTimerWrap">結束倒數 <b data-end id="nmTimer">--</b></span>
+        <span class="sp"></span><button class="ghost hidden" id="flipAll">全部翻開</button></h2>
+      <div class="grid" id="night"></div>
+    </section>
+
+    <section class="card" id="bundleCard">
+      <h2>精選組合包</h2>
+      <div id="bundles"></div>
+    </section>
+  </div>
+</main>
+
+<footer>非官方工具，與 Riot Games 無關。造型資料來自 valorant-api.com。</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (n) => (n == null ? '—' : Number(n).toLocaleString());
+const STORE_KEY = 'vstore-login';
+
+$('lang').value = localStorage.getItem('vstore-lang') || 'zh-TW';
+$('shard').value = localStorage.getItem('vstore-shard') || 'ap';
+$('lang').onchange = () => { localStorage.setItem('vstore-lang', $('lang').value); if (lastMode) run(lastMode); };
+$('shard').onchange = () => localStorage.setItem('vstore-shard', $('shard').value);
+
+$('openLogin').onclick = async () => {
+  const { url } = await fetch('/api/auth-url').then((r) => r.json());
+  window.open(url, '_blank', 'noopener');
+};
+
+// 從貼上的內容抓 token：整串網址、#後面那段、或直接貼 token 都可以
+function parseTokens(text) {
+  text = text.trim();
+  if (!text) return null;
+  const frag = text.includes('#') ? text.slice(text.indexOf('#') + 1) : text;
+  if (frag.includes('access_token=')) {
+    const p = new URLSearchParams(frag.includes('?') ? frag.slice(frag.indexOf('?') + 1) : frag);
+    return { accessToken: p.get('access_token'), idToken: p.get('id_token') };
+  }
+  if (/^ey[\w-]+\.[\w-]+\.[\w-]+$/.test(text)) return { accessToken: text };
+  return null;
+}
+
+function showError(msg) {
+  $('error').textContent = msg;
+  $('error').classList.toggle('hidden', !msg);
+}
+
+let lastMode = null;
+async function run(mode) {
+  showError('');
+  let req;
+  if (mode === 'demo') {
+    req = fetch(`/api/demo?lang=${$('lang').value}`);
+  } else {
+    const ssid = $('ssidInput').value.trim();
+    let login = parseTokens($('tokenInput').value) || JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
+    if (!login && !ssid) return showError('請先貼上登入後的網址（或 access_token）。');
+    if (login) sessionStorage.setItem(STORE_KEY, JSON.stringify(login));
+    $('tokenInput').value = '';
+    req = fetch('/api/store', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...(login || {}), ssid: login ? undefined : ssid, shard: $('shard').value, lang: $('lang').value }),
+    });
+  }
+  lastMode = mode;
+  for (const b of ['queryBtn', 'demoBtn']) $(b).disabled = true;
+  try {
+    const res = await req;
+    const data = await res.json().catch(() => ({ error: '伺服器回應格式錯誤' }));
+    if (!res.ok) {
+      if (res.status === 401) sessionStorage.removeItem(STORE_KEY);
+      throw new Error(data.error || `查詢失敗（${res.status}）`);
+    }
+    render(data);
+  } catch (e) {
+    showError(e.message === 'Failed to fetch' ? '連不到伺服器，請確認 server.js 有在執行。' : e.message);
+  } finally {
+    for (const b of ['queryBtn', 'demoBtn']) $(b).disabled = false;
+    $('logoutBtn').classList.toggle('hidden', !sessionStorage.getItem(STORE_KEY));
+  }
+}
+
+$('queryBtn').onclick = () => run('live');
+$('demoBtn').onclick = () => run('demo');
+$('logoutBtn').onclick = () => {
+  sessionStorage.removeItem(STORE_KEY);
+  $('ssidInput').value = '';
+  $('logoutBtn').classList.add('hidden');
+  $('result').classList.add('hidden');
+};
+
+function tierMeta(it) {
+  if (!it.tier) return '';
+  return `<div class="meta">${it.tier.icon ? `<img src="${esc(it.tier.icon)}" alt="">` : ''}${esc(it.tier.name)}`
+    + `${it.levels > 1 ? ` · ${it.levels} 級` : ''}${it.chromas > 1 ? ` · ${it.chromas} 種配色` : ''}</div>`;
+}
+
+function itemCard(it, night) {
+  const price = night
+    ? `<span class="vp">${num(it.discountPrice)} VP</span><s>${num(it.price)}</s>`
+    : `<span class="vp">${num(it.price)} VP</span>`;
+  return `<div class="item" style="--tier:${esc(it.tier?.color || '')}">
+    ${night ? `<div class="off">-${esc(it.discountPercent)}%</div>` : ''}
+    <div class="img">${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy">` : ''}</div>
+    <div class="nm">${esc(it.name)}</div>
+    ${tierMeta(it)}
+    <div class="price">${price}${it.video ? `<a class="vid" href="${esc(it.video)}" target="_blank" rel="noopener">▶ 預覽影片</a>` : ''}</div>
+  </div>`;
+}
+
+function setEnd(el, seconds, fetchedAt) {
+  el.dataset.end = seconds == null ? '' : String(fetchedAt + seconds * 1000);
+}
+
+function render(d) {
+  $('result').classList.remove('hidden');
+  const w = d.wallet;
+  $('player').innerHTML = `<div class="name">${esc(d.player.name)} <small>#${esc(d.player.tag)}</small></div>
+    ${d.demo ? '<span class="badge">示範資料</span>' : ''}
+    <span class="hint">伺服器：${esc(d.shard.toUpperCase())}</span>
+    ${w ? `<div class="wallet"><span>特戰點數 <b>${num(w.vp)}</b></span><span>輻能點數 <b>${num(w.rp)}</b></span><span>王國點數 <b>${num(w.kc)}</b></span></div>` : ''}`;
+
+  $('daily').innerHTML = d.daily.items.map((it) => itemCard(it, false)).join('') || '<div class="empty">沒有資料</div>';
+  setEnd($('dailyTimer'), d.daily.remaining, d.fetchedAt);
+
+  const nm = d.nightMarket;
+  $('nmTimerWrap').classList.toggle('hidden', !nm);
+  $('flipAll').classList.toggle('hidden', !nm);
+  if (nm) {
+    setEnd($('nmTimer'), nm.remaining, d.fetchedAt);
+    $('night').innerHTML = nm.items.map((it, i) => `<div class="flip" data-i="${i}">
+      <div class="inner">
+        <div class="face"><div class="cover"><b>？</b><small>點擊翻牌</small></div></div>
+        <div class="face back">${itemCard(it, true)}</div>
+      </div></div>`).join('');
+    $('night').querySelectorAll('.flip').forEach((el) => (el.onclick = () => el.classList.add('open')));
+  } else {
+    $('night').innerHTML = '<div class="empty">夜市目前沒有開放，開放期間再來查詢吧！</div>';
+  }
+
+  $('bundleCard').classList.toggle('hidden', !d.bundles?.length);
+  $('bundles').innerHTML = (d.bundles || []).map((b) => `<div class="bundle">
+    ${b.image ? `<img src="${esc(b.image)}" alt="" loading="lazy">` : ''}
+    <div><div class="nm">${esc(b.name)}</div>
+      <div><span class="vp"><b>${num(b.price)} VP</b></span>${b.basePrice && b.basePrice !== b.price ? ` <s class="hint">${num(b.basePrice)}</s>` : ''}</div>
+      ${b.itemCount ? `<div class="hint">共 ${b.itemCount} 件物品</div>` : ''}
+      <div class="hint">剩餘 <b data-end="${b.remaining == null ? '' : d.fetchedAt + b.remaining * 1000}">--</b></div>
+    </div></div>`).join('');
+  tick();
+}
+
+$('flipAll').onclick = () => $('night').querySelectorAll('.flip').forEach((el) => el.classList.add('open'));
+
+function fmt(ms) {
+  if (ms <= 0) return '已刷新，請重新查詢';
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d ? `${d} 天 ` : ''}${pad(h)}:${pad(m)}:${pad(sec)}`;
+}
+function tick() {
+  document.querySelectorAll('[data-end]').forEach((el) => {
+    if (el.dataset.end) el.textContent = fmt(Number(el.dataset.end) - Date.now());
+  });
+}
+setInterval(tick, 1000);
+
+// 同一個分頁重新整理時，若還有登入資訊就自動查詢
+if (sessionStorage.getItem(STORE_KEY)) run('live');
+</script>
+</body>
+</html>

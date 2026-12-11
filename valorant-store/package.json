@@ -1,0 +1,9 @@
+{
+  "name": "valorant-store-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "特戰英豪 每日商店 / 夜市 查詢",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" }
+}
