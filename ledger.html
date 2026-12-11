@@ -148,7 +148,7 @@ details.memo summary{cursor:pointer;font-weight:700;color:var(--mute);min-height
       <div class="mt plat" role="tablist" aria-label="平台" id="rc-plat">
         <button type="button" role="tab" data-p="panda" aria-selected="true">Foodpanda<small>每半個月</small></button>
         <button type="button" role="tab" data-p="uber" aria-selected="false">Uber Eats<small>每兩週</small></button>
-        <button type="button" role="tab" data-p="linepay" aria-selected="false">LINE Pay<small>每月</small></button>
+        <button type="button" role="tab" data-p="linepay" aria-selected="false">LINE Pay<small>每週</small></button>
       </div>
       <div class="card"><div class="rows" id="rc-list"></div></div>
       <button class="b w" type="button" id="rc-add">＋ 新增對帳期間</button>
@@ -515,25 +515,29 @@ $('r-csv').addEventListener('click',()=>{
 
 /* ---------- 對帳（外送平台對帳單） ---------- */
 const PLAT={panda:'Foodpanda',uber:'Uber Eats',linepay:'LINE Pay'};
+const STEP={uber:14,linepay:7};
 let recPlat='panda',recAnchor=null,recSaved=[],recEntries=[],recP=[];
 const dayDiff=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
 const md=k=>{const d=parseD(k);return `${d.getMonth()+1}/${d.getDate()}`};
 const sysSum=(list,s,e)=>{let g=0,n=0;const days=new Set();for(const x of list)if(x.entry_date>=s&&x.entry_date<=e){g+=x.gross!=null?+x.gross:+x.amount;n+=+x.amount;days.add(x.entry_date)}return{g,n,days:days.size}};
-/* 這個月要對的期間：熊貓 1–15、16–月底；LINE Pay 整個月；Uber 從第一次對帳的起日開始每 14 天一期（以結束日所在月份歸類） */
+/* 這個月要對的期間：熊貓 1–15、16–月底；Uber 從第一次對帳的起日開始每 14 天一期；LINE Pay 每 7 天一期，沒設定前是星期一到星期日（以結束日所在月份歸類） */
 const periods=()=>{
   const ms=ymd(month),me=ymd(monthEnd()),out=[];
   if(recPlat==='panda')out.push([ms,ymd(new Date(month.getFullYear(),month.getMonth(),15))],[ymd(new Date(month.getFullYear(),month.getMonth(),16)),me]);
-  else if(recPlat==='linepay')out.push([ms,me]);
   else if(recAnchor){
-    for(let k=Math.floor(dayDiff(recAnchor,ms)/14)-1;;k++){const s=ymd(addD(parseD(recAnchor),14*k)),e=ymd(addD(parseD(s),13));if(s>me)break;if(e>=ms&&e<=me)out.push([s,e])}
+    const n=STEP[recPlat];
+    for(let k=Math.floor(dayDiff(recAnchor,ms)/n)-1;;k++){const s=ymd(addD(parseD(recAnchor),n*k)),e=ymd(addD(parseD(s),n-1));if(s>me)break;if(e>=ms&&e<=me)out.push([s,e])}
   }
   for(const r of recSaved)if(!out.some(([s,e])=>s===r.start_date&&e===r.end_date))out.push([r.start_date,r.end_date]);
   const today=ymd(new Date());
   return out.filter(([s])=>s<=today).sort((a,b)=>b[0].localeCompare(a[0])).map(([s,e])=>({s,e,rec:recSaved.find(r=>r.start_date===s&&r.end_date===e)||null}));
 };
 const loadRecon=async()=>{
-  const a=await sb.from('ledger_recon').select('start_date').eq('platform','uber').order('start_date').limit(1);if(a.error)throw a.error;
-  recAnchor=a.data[0]?a.data[0].start_date:null;
+  recAnchor=null;
+  if(STEP[recPlat]){
+    const a=await sb.from('ledger_recon').select('start_date').eq('platform',recPlat).order('start_date').limit(1);if(a.error)throw a.error;
+    recAnchor=a.data[0]?a.data[0].start_date:recPlat==='linepay'?'2026-11-30':null;/* LINE Pay 預設從星期一開始 */
+  }
   const r=await sb.from('ledger_recon').select('*').eq('platform',recPlat).gte('end_date',ymd(month)).lte('end_date',ymd(monthEnd()));if(r.error)throw r.error;
   recSaved=r.data;recP=periods();
   const lo=recP.length?recP.map(p=>p.s).sort()[0]:ymd(month),hi=recP.length?recP.map(p=>p.e).sort().pop():ymd(monthEnd());
@@ -560,11 +564,11 @@ $('rc-plat').addEventListener('click',e=>{const b=e.target.closest('[data-p]');i
 $('rc-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openRc(recP[+b.dataset.i])});
 $('rc-add').addEventListener('click',()=>{
   const t=new Date(),y=t.getFullYear(),m=t.getMonth();let s;
-  if(recPlat==='linepay'){openRc({s:ymd(new Date(y,m-1,1)),e:ymd(new Date(y,m,0)),rec:null});return}
   if(recPlat==='panda'){s=t.getDate()>15?new Date(y,m,1):new Date(y,m-1,16);openRc({s:ymd(s),e:ymd(t.getDate()>15?new Date(y,m,15):new Date(y,m,0)),rec:null});return}
-  if(recAnchor)s=addD(parseD(recAnchor),14*(Math.floor(dayDiff(recAnchor,ymd(t))/14)-1));
-  else s=addD(t,-((t.getDay()+6)%7)-14);/* 前兩週的星期一 */
-  openRc({s:ymd(s),e:ymd(addD(s,13)),rec:null});
+  const n=STEP[recPlat];
+  if(recAnchor)s=addD(parseD(recAnchor),n*(Math.floor(dayDiff(recAnchor,ymd(t))/n)-1));
+  else s=addD(t,-((t.getDay()+6)%7)-n);/* 上一期的星期一 */
+  openRc({s:ymd(s),e:ymd(addD(s,n-1)),rec:null});
 });
 
 let rc=null;
